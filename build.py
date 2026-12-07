@@ -157,7 +157,7 @@ def index():
 
 <section class="statement"><div class="wrap">
 <span class="eyebrow">— VARN</span>
-<p>Duvar sadece bir yüzey değil. <em>VARN</em>, şehrin gözden kaçan anlarını duvarında yaşayan bir hikayeye dönüştürür.</p>
+<p>Her duvar bir şey anlatır. <em>VARN</em>, seninkinin ne anlatacağına karar vermen için var.</p>
 </div></section>
 
 <section class="section" id="koleksiyon" style="padding-top:0"><div class="wrap">
