@@ -59,3 +59,48 @@
     });
   });
 })();
+
+// Home hero: rotating posters with crossfade
+(function () {
+  var slides = [].slice.call(document.querySelectorAll('.hero-slide'));
+  if (slides.length < 2) return;
+  var dots = [].slice.call(document.querySelectorAll('.hero-dot'));
+  var label = document.getElementById('hero-label');
+  var MS = 7000, i = 0, timer = null;
+  document.documentElement.style.setProperty('--slide-ms', MS + 'ms');
+
+  function show(n) {
+    var prev = slides[i];
+    i = (n + slides.length) % slides.length;
+    var next = slides[i];
+    if (prev !== next) {
+      prev.classList.remove('active');
+      prev.classList.add('leaving');
+      setTimeout(function () { prev.classList.remove('leaving'); }, 1900);
+      // restart the slow zoom on the incoming image
+      next.classList.remove('active'); void next.offsetWidth; next.classList.add('active');
+    }
+    dots.forEach(function (d, k) {
+      d.classList.remove('active', 'done');
+      if (k < i) d.classList.add('done');
+    });
+    var dot = dots[i]; void dot.offsetWidth; dot.classList.add('active');
+    if (label) {
+      label.classList.add('fade');
+      setTimeout(function () {
+        label.textContent = next.getAttribute('data-no') + ' / 06 — ' + next.getAttribute('data-name');
+        label.href = next.getAttribute('data-href');
+        label.classList.remove('fade');
+      }, 400);
+    }
+  }
+  function start() { stop(); timer = setInterval(function () { show(i + 1); }, MS); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); start(); }); });
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  // preload the rest after the first image is ready
+  slides.slice(1).forEach(function (s) { if (s.decode) s.decode().catch(function () {}); });
+  show(0);
+  start();
+})();

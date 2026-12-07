@@ -126,9 +126,19 @@ def index():
     lookbook = "\n".join(
         f'<a class="{c}" href="urun/{s}.html"><figure style="margin:0;height:100%"><img src="img/{s}-duvar.jpg" alt="{e(n)} posteri bir mekânda" loading="lazy"><figcaption lang="en">{e(n.upper())}</figcaption></figure></a>'
         for s, n, c in look)
+    focus = {"the-other-side": "62% 35%", "no-vacancy": "50% 55%", "floating-room": "50% 55%",
+             "fruit-market": "50% 45%", "lost-frequency": "50% 35%", "the-last-summer": "50% 55%"}
+    hero_slides = '<div class="hero-slides">' + "".join(
+        f'<img class="hero-slide{' active' if k == 0 else ''}" src="img/{p['slug']}-duvar.jpg" alt="{e(p['name'])} posteri bir mekânda" '
+        f'style="object-position:{focus.get(p['slug'], '50% 50%')}" data-name="{e(p['name'].upper())}" data-no="{p['no']}" data-href="urun/{p['slug']}.html"'
+        f'{' fetchpriority="high"' if k == 0 else ' decoding="async"'}>'
+        for k, p in enumerate(PRODUCTS)) + '</div>'
+    hero_dots = "".join(
+        f'<button type="button" class="hero-dot{' active' if k == 0 else ''}" aria-label="{e(p['name'])} görseline geç"><i></i></button>'
+        for k, p in enumerate(PRODUCTS))
     return head("VARN — Contemporary Wall Art · Collection 002", f"VARN, modern mekânlar için urban duvar posterleri. Collection 002: altı yeni baskı, siparişe özel basılır, {DELIVERY}nde kargoda.", root, "the-other-side.jpg") + f"""
 <section class="hero">
-<img src="img/the-other-side-duvar.jpg" alt="The Other Side posteri kırmızı bir duvarda asılı">
+{hero_slides}
 <div class="wrap">
 <div class="hero-copy">
 <span class="eyebrow">COLLECTION 002 — 6 YENİ BASKI</span>
@@ -136,7 +146,7 @@ def index():
 <p>Görülmeyen bina cepheleri, boş kalmayan motel odaları, yerde duramayan bir oda ve hâlâ bir yerlerde dolaşan kayıp bir frekans.</p>
 <div class="actions"><a class="btn btn-solid" href="#koleksiyon">KOLEKSİYONU KEŞFET</a><a class="btn" href="#duvarda">DUVARDA GÖR</a></div>
 </div>
-<div class="meta-row"><span>EST. 2026</span><span>36.1699° N · 44.0090° E</span><span>SİPARİŞE ÖZEL BASKI</span><span>{DELIVERY_UP}NDE KARGODA</span></div>
+<div class="meta-row"><span>EST. 2026</span><span>36.1699° N · 44.0090° E</span><span>{DELIVERY_UP}NDE KARGODA</span><div class="hero-nav"><a id="hero-label" href="urun/{PRODUCTS[0]['slug']}.html" lang="en">01 / 06 — {PRODUCTS[0]['name'].upper()}</a><div class="hero-dots">{hero_dots}</div></div></div>
 </div>
 </section>
 
