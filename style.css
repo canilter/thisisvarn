@@ -57,6 +57,7 @@ a:hover{color:var(--orange)}
 .hero-copy{max-width:620px;display:flex;flex-direction:column;gap:28px}
 .hero h1{font-size:clamp(76px,10.5vw,168px);line-height:.84}
 .hero h1 .serif{display:block;font-size:.42em;line-height:1.1;color:var(--soft);margin-top:10px}
+.hero h1 .hero-sub{font-size:clamp(26px,2.4vw,38px);line-height:1.2;max-width:560px;margin-top:18px}
 .hero p{margin:0;max-width:440px;font-size:14px;line-height:1.85;color:var(--soft)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .meta-row{display:flex;flex-wrap:wrap;gap:48px;font-size:10px;line-height:1.8;letter-spacing:.26em;color:var(--muted);border-top:1px solid var(--line);padding-top:22px}
@@ -134,7 +135,7 @@ a:hover{color:var(--orange)}
 .footer ul a{text-decoration:none;color:var(--soft)}
 .footer ul a:hover{color:var(--text)}
 .footer .logo{display:inline-block;margin-bottom:22px}
-.footer .tag{margin:0;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--soft);max-width:280px;line-height:1.3}
+.footer .tag{margin:0;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--soft);max-width:300px;line-height:1.3}
 .footer-bottom{border-top:1px solid var(--line)}
 .footer-bottom .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:26px;font-size:10px;letter-spacing:.26em;color:var(--muted)}
 

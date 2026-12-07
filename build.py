@@ -89,7 +89,7 @@ def foot(root):
     links = "\n".join(f'<li><a href="{root}urun/{p["slug"]}.html" lang="en">{e(p["name"])}</a></li>' for p in PRODUCTS)
     return f"""</main>
 <footer class="footer" id="iletisim"><div class="wrap">
-<div><a class="logo logo-full" href="{root}index.html"><img src="{root}img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186"></a><p class="tag">Urban art for modern spaces.</p></div>
+<div><a class="logo logo-full" href="{root}index.html"><img src="{root}img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186"></a><p class="tag" lang="en">Independent brand creating art, design &amp; lifestyle pieces.</p></div>
 <div><h4>COLLECTION 002</h4><ul>
 {links}
 </ul></div>
@@ -147,7 +147,7 @@ def index():
 <div class="wrap">
 <div class="hero-copy">
 <span class="eyebrow">COLLECTION 002 — 6 YENİ BASKI</span>
-<h1 class="display" lang="en">Collection 002<span class="serif">urban art for modern spaces</span></h1>
+<h1 class="display" lang="en">Collection 002<span class="serif hero-sub">Independent brand creating art, design &amp; lifestyle pieces.</span></h1>
 <p>Görülmeyen bina cepheleri, boş kalmayan motel odaları, yerde duramayan bir oda ve hâlâ bir yerlerde dolaşan kayıp bir frekans.</p>
 <div class="actions"><a class="btn btn-solid" href="#koleksiyon">KOLEKSİYONU KEŞFET</a><a class="btn" href="#duvarda">DUVARDA GÖR</a></div>
 </div>
