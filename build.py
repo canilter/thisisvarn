@@ -1,7 +1,12 @@
 """VARN site builder: writes index.html and urun/<slug>.html from the data below.
 Edit PRODUCTS / PRICES / CONTACT / OFFER / DELIVERY and run:  python3 build.py
 """
-import html, json, os
+import hashlib, html, json, os
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+def ver(name):
+    """Short content hash so browsers fetch the new file after every change."""
+    return hashlib.md5(open(os.path.join(_HERE, name), "rb").read()).hexdigest()[:8]
 
 CONTACT = {
     "instagram": "thisisvarn",
@@ -60,7 +65,7 @@ def head(title, desc, root, og_img):
 <meta name="theme-color" content="#0F0F0E">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{root}style.css?v={ver('style.css')}">
 </head>
 <body>
 <div class="bar">{OFFER_UP}<b>·</b>SİPARİŞE ÖZEL BASILIR<b>·</b>{DELIVERY_UP}NDE KARGODA</div>
@@ -101,7 +106,7 @@ def foot(root):
 <div class="footer-bottom"><div class="wrap"><span>© VARN · EST. 2026</span><span>36.1699° N · 44.0090° E</span></div></div>
 </footer>
 <script>window.VARN={json.dumps({"whatsapp": CONTACT["whatsapp"], "instagram": IG})};</script>
-<script src="{root}script.js"></script>
+<script src="{root}script.js?v={ver('script.js')}"></script>
 </body>
 </html>
 """
