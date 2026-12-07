@@ -74,7 +74,7 @@ def head(title, desc, root, og_img):
 <a href="{root}index.html#koleksiyon">KOLEKSİYON</a>
 <a href="{root}index.html#duvarda">DUVARDA</a>
 </nav>
-<a class="logo" href="{root}index.html" aria-label="VARN ana sayfa">VΛRN</a>
+<a class="logo" href="{root}index.html"><img src="{root}img/logo.png" alt="VARN" width="560" height="90"></a>
 <nav class="nav nav-right" aria-label="Bilgi">
 <a href="{root}index.html#siparis">SİPARİŞ</a>
 <a href="https://instagram.com/{IG}" target="_blank" rel="noopener">INSTAGRAM</a>
@@ -89,7 +89,7 @@ def foot(root):
     links = "\n".join(f'<li><a href="{root}urun/{p["slug"]}.html" lang="en">{e(p["name"])}</a></li>' for p in PRODUCTS)
     return f"""</main>
 <footer class="footer" id="iletisim"><div class="wrap">
-<div><a class="logo" href="{root}index.html" aria-label="VARN ana sayfa">VΛRN</a><p class="tag">Urban art for modern spaces.</p></div>
+<div><a class="logo logo-full" href="{root}index.html"><img src="{root}img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186"></a><p class="tag">Urban art for modern spaces.</p></div>
 <div><h4>COLLECTION 002</h4><ul>
 {links}
 </ul></div>
@@ -156,7 +156,7 @@ def index():
 </section>
 
 <section class="statement"><div class="wrap">
-<span class="eyebrow">— VARN</span>
+<img class="statement-logo" src="img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186" loading="lazy">
 <p>Her duvar bir şey anlatır. <em>VARN</em>, seninkinin ne anlatacağına karar vermen için var.</p>
 </div></section>
 
