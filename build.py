@@ -44,11 +44,11 @@ PRODUCTS = [
 
 # --- COLLECTION 003: giyim ---
 CATEGORIES = [  # slug = sayfa adı (giyim/<slug>.html)
-    dict(slug="tisort", name="T-Shirt", line="Büyük arka baskılar, küçük ön detaylar.",
+    dict(slug="tisort", name="T-Shirt", acc="tişörtü", badge="OVERSIZED · BOXY FIT", fit="Oversized, boxy kesim: düşük omuz, geniş ve kısa kollar, düz etek. Bol ve rahat durur.", line="Büyük arka baskılar, küçük ön detaylar.",
          desc="Oversized, boxy kesim tişörtler. Önde sade bir VARN logosu, arkada koleksiyonun sanat eseri."),
-    dict(slug="hoodie", name="Hoodie", line="Özgün illüstrasyon ve tipografi.",
-         desc="Tok kumaş, rahat kesim ve kendi hikâyesini taşıyan baskılar. İlk parçalar hazırlanıyor."),
-    dict(slug="sweatshirt", name="Sweatshirt", line="Nakış ve grafik bir arada.",
+    dict(slug="hoodie", name="Hoodie", acc="hoodie'yi", badge="OVERSIZED FIT", fit="Oversized kesim: düşük omuz, geniş gövde, kanguru cep ve kapüşon. Bol ve rahat durur.", line="Özgün illüstrasyon ve tipografi.",
+         desc="Tok kumaş, rahat kesim ve kendi hikâyesini taşıyan büyük arka baskılar."),
+    dict(slug="sweatshirt", name="Sweatshirt", acc="sweatshirt'ü", badge="OVERSIZED FIT", fit="Oversized kesim: düşük omuz ve geniş gövde. Bol ve rahat durur.", line="Nakış ve grafik bir arada.",
          desc="Nakış detayları ve özel grafiklerle bir arada. İlk parçalar hazırlanıyor."),
 ]
 APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır (giyim/<slug>.html).
@@ -64,6 +64,17 @@ APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır 
                  ("ahc-model-3", "Always Hungry Club tişörtünün önü, sol göğüste VARN logosu"),
                  ("ahc-siyah", "Washed Black Always Hungry Club tişört, ön ve arka"),
                  ("ahc-beyaz", "Vintage White Always Hungry Club tişört, ön ve arka")]),
+    dict(cat="hoodie", slug="money-rules-everything", name="Money Rules Everything", line="Everything has a price.",
+         desc="Arkada büyük bir baskı: bir banknottan alınmış gözler, kalın harflerle “Money Everything” ve araya kırmızı el yazısıyla “Rules”. Önde sol göğüste küçük VA logosu.",
+         print="Arkada büyük baskı, önde sol göğüste VA logosu.",
+         price=None, sizes=["S", "M", "L", "XL"],
+         card="mre-model-1", hover="mre-model-3",
+         colors=[("Vintage White", "#E6E1D6", "mre-beyaz"), ("Washed Black", "#2B2927", "mre-siyah")],
+         photos=[("mre-model-1", "Money Rules Everything hoodie giyen model, arkadan"),
+                 ("mre-model-2", "Siyah Money Rules Everything hoodie, ön yakın çekim"),
+                 ("mre-model-3", "Beyaz Money Rules Everything hoodie, önde VA logosu"),
+                 ("mre-beyaz", "Vintage White Money Rules Everything hoodie, ön ve arka"),
+                 ("mre-siyah", "Washed Black Money Rules Everything hoodie, ön ve arka")]),
     dict(cat="tisort", slug="stonehead", name="Stonehead", line="Cracked, not broken.",
          desc="Arkada büyük bir kolaj: yuvarlak güneş gözlüklü, çatlamış taş bir heykel; arkasında deniz, gökyüzü ve kıvılcım katmanları. Önde sol göğüste küçük VA logosu.",
          print="Arkada büyük kolaj baskı, önde sol göğüste VA logosu.",
@@ -182,7 +193,7 @@ def cat_tile(k, c, root):
 
 
 def wear_card(a, root):
-    pics = f"""<img src="{root}img/giyim/{a['card']}.jpg" alt="{e(a['name'])} tişört" loading="lazy" width="900" height="1125"><img class="wall" src="{root}img/giyim/{a['hover']}.jpg" alt="" loading="lazy">"""
+    pics = f"""<img src="{root}img/giyim/{a['card']}.jpg" alt="{e(a['name'])}" loading="lazy" width="900" height="1125"><img class="wall" src="{root}img/giyim/{a['hover']}.jpg" alt="" loading="lazy">"""
     if a.get("slug"):
         colors = f'{len(a["colors"])} RENK' if len(a["colors"]) > 1 else a["colors"][0][0].upper()
         price = tl(a["price"]) if a.get("price") else "FİYAT İÇİN DM"
@@ -212,7 +223,7 @@ def wear_product(a):
         f'<button type="button" aria-pressed="{"true" if k == 0 else "false"}" aria-label="Görsel {k + 1}" data-src="../img/giyim/{f}.jpg" data-alt="{e(alt)}"><img src="../img/giyim/{f}-sm.jpg" alt=""></button>'
         for k, (f, alt) in enumerate(a["photos"]))
     colors = "\n".join(
-        f'<label><input type="radio" name="color" value="{e(n)}" data-img="../img/giyim/{img}.jpg" data-alt="{e(n)} {e(a["name"])} tişört, ön ve arka"{" checked" if k == 0 else ""}><span class="sw" style="background:{hx}"></span><span class="s" lang="en">{e(n)}</span></label>'
+        f'<label><input type="radio" name="color" value="{e(n)}" data-img="../img/giyim/{img}.jpg" data-alt="{e(n)} {e(a["name"])}, ön ve arka"{" checked" if k == 0 else ""}><span class="sw" style="background:{hx}"></span><span class="s" lang="en">{e(n)}</span></label>'
         for k, (n, hx, img) in enumerate(a["colors"]))
     sizes = "\n".join(
         f'<label><input type="radio" name="size" value="{z}"{" checked" if z == "M" else ""}><span class="s">{z}</span></label>'
@@ -226,9 +237,9 @@ def wear_product(a):
 {rel}
 </div>
 </div></section>""" if others else ""
-    return head(f"{a['name']} — VARN Collection 003", f"{a['name']} oversized boxy tişört. VARN Collection 003: Art you can wear.", root, f"giyim/{p0[0]}.jpg") + f"""
+    return head(f"{a['name']} — VARN Collection 003", f"{a['name']} oversized {cat['name'].lower()}. VARN Collection 003: Art you can wear.", root, f"giyim/{p0[0]}.jpg") + f"""
 <div class="wrap crumbs"><a href="../index.html">ANA SAYFA</a> &nbsp;/&nbsp; <a href="index.html">GİYİM</a> &nbsp;/&nbsp; <a href="{cat['slug']}.html" lang="en">{e(cat['name'].upper())}</a></div>
-<section class="wrap product" data-product="{e(a['name'])}" data-kind="tişört">
+<section class="wrap product" data-product="{e(a['name'])}" data-kind="{e(cat['acc'])}">
 <div class="gallery">
 <div class="stage wear-stage"><img id="stage" src="../img/giyim/{p0[0]}.jpg" alt="{e(p0[1])}"></div>
 <div class="thumbs">
@@ -241,7 +252,7 @@ def wear_product(a):
 <h1 class="display" lang="en">{e(a['name'])}</h1>
 <span class="tagline" lang="en">{e(a['line'])}</span>
 </div>
-<div class="price"><span id="price">{price}</span><small>OVERSIZED · BOXY FIT</small></div>
+<div class="price"><span id="price">{price}</span><small>{cat["badge"]}</small></div>
 <p class="desc">{e(a['desc'])}</p>
 <fieldset class="sizes colors"><legend>RENK</legend><div class="size-list">
 {colors}
@@ -256,7 +267,7 @@ def wear_product(a):
 <span class="note">Butona basınca seçtiğin renk ve beden sipariş mesajına yazılır ve panoya kopyalanır; Instagram DM açılınca yapıştırıp göndermen yeterli.</span>
 </div>
 <div class="specs">
-<details open><summary>KESİM</summary><p>Oversized, boxy kesim: düşük omuz, geniş ve kısa kollar, düz etek. Bol ve rahat durur.</p></details>
+<details open><summary>KESİM</summary><p>{e(cat['fit'])}</p></details>
 <details><summary>BASKI</summary><p>{e(a["print"])}</p></details>
 <details><summary>SİPARİŞ</summary><p>Collection 003 sınırlı adetlerle üretilir. Stok ve kargo bilgisi için sipariş mesajında sana dönüş yapıyoruz.</p></details>
 </div>
