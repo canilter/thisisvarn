@@ -3,12 +3,17 @@
   var product = document.querySelector('[data-product]');
   var name = product ? product.getAttribute('data-product') : '';
 
+  var kind = product ? product.getAttribute('data-kind') : '';
   function selected() {
     var r = document.querySelector('input[name="size"]:checked');
     return r ? { size: r.value, price: r.getAttribute('data-price') } : null;
   }
   function message() {
     var s = selected();
+    if (kind) {
+      var c = document.querySelector('input[name="color"]:checked');
+      return 'Merhaba! ' + name + ' ' + kind + 'ü ' + (c ? c.value + ' renk, ' : '') + (s ? s.size + ' beden ' : '') + 'olarak sipariş etmek istiyorum.';
+    }
     return s ? 'Merhaba! ' + name + ' posterini ' + s.size + ' (' + s.price + ') olarak sipariş etmek istiyorum.' : 'Merhaba!';
   }
 
@@ -16,7 +21,7 @@
   document.querySelectorAll('input[name="size"]').forEach(function (r) {
     r.addEventListener('change', function () {
       var p = document.getElementById('price');
-      if (p) p.textContent = r.getAttribute('data-price');
+      if (p && r.getAttribute('data-price')) p.textContent = r.getAttribute('data-price');
       updateWa();
     });
   });
@@ -47,6 +52,21 @@
       }
     });
   }
+
+  // Colour choice shows that colour's photo and goes into the order message
+  document.querySelectorAll('input[name="color"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var st = document.getElementById('stage');
+      if (st && r.getAttribute('data-img')) {
+        st.src = r.getAttribute('data-img');
+        st.alt = r.getAttribute('data-alt');
+        document.querySelectorAll('.thumbs button').forEach(function (x) {
+          x.setAttribute('aria-pressed', x.getAttribute('data-src') === r.getAttribute('data-img') ? 'true' : 'false');
+        });
+      }
+      updateWa();
+    });
+  });
 
   // Product gallery: poster / on-the-wall toggle
   var stage = document.getElementById('stage');
