@@ -42,6 +42,20 @@ PRODUCTS = [
          desc="Boşaltılmış bir havuz, sarı çizgili bir şemsiye ve kiremit rengi bir duvardaki kemerden görünen deniz. Yaz bittikten sonra geriye kalan sessizlik."),
 ]
 
+# --- COLLECTION 003: giyim ---
+CATEGORIES = [  # slug = sayfa adı (giyim/<slug>.html)
+    dict(slug="tisort", name="T-Shirt", line="Büyük arka baskılar, küçük ön detaylar.",
+         desc="Oversized, boxy kesim tişörtler. Önde sade bir VARN logosu, arkada koleksiyonun sanat eseri."),
+    dict(slug="hoodie", name="Hoodie", line="Özgün illüstrasyon ve tipografi.",
+         desc="Tok kumaş, rahat kesim ve kendi hikâyesini taşıyan baskılar. İlk parçalar hazırlanıyor."),
+    dict(slug="sweatshirt", name="Sweatshirt", line="Nakış ve grafik bir arada.",
+         desc="Nakış detayları ve özel grafiklerle bir arada. İlk parçalar hazırlanıyor."),
+]
+APPAREL = [  # cat = kategori slug'ı; img = img/giyim/<img>.jpg (arka), <img>-on.jpg (ön)
+    dict(cat="tisort", name="Always Hungry Club", color="Washed Black", img="always-hungry-club"),
+    dict(cat="tisort", name="Stonehead", color="Vintage White", img="stonehead"),
+]
+
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">')
 
@@ -71,11 +85,13 @@ def head(title, desc, root, og_img):
 <div class="bar">{OFFER_UP}<b>·</b>SİPARİŞE ÖZEL BASILIR<b>·</b>{DELIVERY_UP}NDE KARGODA</div>
 <header class="header"><div class="wrap">
 <nav class="nav nav-left" aria-label="Koleksiyon">
-<a href="{root}index.html#koleksiyon">KOLEKSİYON</a>
+<a href="{root}index.html#koleksiyon">POSTER</a>
+<a href="{root}giyim/index.html">GİYİM</a>
 <a href="{root}index.html#duvarda">DUVARDA</a>
 </nav>
 <a class="logo" href="{root}index.html"><img src="{root}img/logo.png" alt="VARN" width="560" height="90"></a>
 <nav class="nav nav-right" aria-label="Bilgi">
+<a class="m-only" href="{root}giyim/index.html">GİYİM</a>
 <a href="{root}index.html#siparis">SİPARİŞ</a>
 <a href="https://instagram.com/{IG}" target="_blank" rel="noopener">INSTAGRAM</a>
 </nav>
@@ -86,12 +102,16 @@ def head(title, desc, root, og_img):
 
 def foot(root):
     mail = f'<li><a href="mailto:{e(CONTACT["email"])}">{e(CONTACT["email"])}</a></li>' if CONTACT["email"] else ""
+    wear = "\n".join(f'<li><a href="{root}giyim/{c["slug"]}.html" lang="en">{e(c["name"])}</a></li>' for c in CATEGORIES)
     links = "\n".join(f'<li><a href="{root}urun/{p["slug"]}.html" lang="en">{e(p["name"])}</a></li>' for p in PRODUCTS)
     return f"""</main>
 <footer class="footer" id="iletisim"><div class="wrap">
 <div><a class="logo logo-full" href="{root}index.html"><img src="{root}img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186"></a><p class="tag" lang="en">Independent brand creating art, design &amp; lifestyle pieces.</p></div>
 <div><h4>COLLECTION 002</h4><ul>
 {links}
+</ul></div>
+<div><h4>COLLECTION 003</h4><ul>
+{wear}
 </ul></div>
 <div><h4>BİLGİ</h4><ul>
 <li><a href="{root}index.html#siparis">Nasıl sipariş verilir</a></li>
@@ -121,6 +141,79 @@ def card(p, root):
 <span class="card-line" lang="en">{e(p['line'])}</span>
 </div>
 </a>"""
+
+
+def cat_tile(k, c, root):
+    items = [a for a in APPAREL if a["cat"] == c["slug"]]
+    if items:
+        pic = f'<img src="{root}img/giyim/{items[0]["img"]}.jpg" alt="VARN {e(c["name"])}" loading="lazy" width="900" height="1125">'
+    else:
+        pic = f'<div class="tile-empty" aria-hidden="true"><span lang="en">{e(c["name"].upper())}</span><small>YAKINDA</small></div>'
+    count = f"{len(items)} PARÇA" if items else "YAKINDA"
+    return f"""<a class="card tile" href="{root}giyim/{c['slug']}.html">
+<div class="card-img">{pic}</div>
+<div class="card-meta">
+<span class="card-no">{k + 1:02d} / {len(CATEGORIES):02d} · {count}</span>
+<span class="card-title" lang="en">{e(c['name'])}</span><span class="card-price">KEŞFET →</span>
+<span class="card-line">{e(c['line'])}</span>
+</div>
+</a>"""
+
+
+def wear_card(a, root):
+    return f"""<article class="card wear">
+<div class="card-img"><img src="{root}img/giyim/{a['img']}.jpg" alt="{e(a['name'])} tişörtün arkası, {e(a['color'])}" loading="lazy" width="900" height="1125"><img class="wall" src="{root}img/giyim/{a['img']}-on.jpg" alt="" loading="lazy"><span class="badge">YAKINDA</span></div>
+<div class="card-meta">
+<span class="card-no" lang="en">COLLECTION 003 · {e(a['color'].upper())}</span>
+<span class="card-title" lang="en">{e(a['name'])}</span><span class="card-price">YAKINDA</span>
+<span class="card-line">Oversized boxy kesim. Ön yüzü görmek için üzerine gel.</span>
+</div>
+</article>"""
+
+
+def wear_tiles(root):
+    return "\n".join(cat_tile(k, c, root) for k, c in enumerate(CATEGORIES))
+
+
+def wear_index():
+    root = "../"
+    return head("Giyim — VARN Collection 003", "VARN Collection 003: Art you can wear. Oversized boxy tişört, hoodie ve sweatshirt.", root, "giyim/always-hungry-club.jpg") + f"""
+<div class="wrap crumbs"><a href="../index.html">ANA SAYFA</a> &nbsp;/&nbsp; GİYİM</div>
+<section class="wear-hero"><div class="wrap">
+<span class="eyebrow">COLLECTION 003 — ART-DRIVEN STREETWEAR</span>
+<h1 class="display" lang="en">Art you can wear.<span class="serif">Duvardaki hikâyeler artık üzerinde.</span></h1>
+<p>Çağdaş sanatı ve grafik tasarımı giyime taşıyan ilk VARN koleksiyonu. Oversized, boxy kesimler; önde küçük ama karakterli detaylar, arkada büyük baskılar. Sınırlı adetlerle üretilir.</p>
+</div></section>
+<section class="section" style="padding-top:40px"><div class="wrap">
+<div class="grid">
+{wear_tiles(root)}
+</div>
+</div></section>
+""" + foot(root)
+
+
+def wear_category(c):
+    root = "../"
+    items = [a for a in APPAREL if a["cat"] == c["slug"]]
+    others = [x for x in CATEGORIES if x["slug"] != c["slug"]]
+    if items:
+        body = '<div class="grid">\n' + "\n".join(wear_card(a, root) for a in items) + "\n</div>"
+    else:
+        body = f"""<div class="soon">
+<div class="tile-empty" aria-hidden="true"><span lang="en">{e(c['name'].upper())}</span><small>YAKINDA</small></div>
+<div class="soon-copy"><h2 class="display">Çok yakında<span class="serif">ilk parçalar hazırlanıyor</span></h2>
+<p>{e(c['desc'])} Çıktığında ilk sen haberdar olmak istersen Instagram'dan takip et.</p>
+<a class="btn btn-solid" href="https://instagram.com/{IG}" target="_blank" rel="noopener">INSTAGRAM'DA TAKİP ET</a></div>
+</div>"""
+    other_links = " ".join(f'<a class="btn" href="{x["slug"]}.html" lang="en">{e(x["name"].upper())}</a>' for x in others)
+    return head(f"{c['name']} — VARN Collection 003", f"VARN Collection 003 {c['name']}: {c['line']}", root, "giyim/always-hungry-club.jpg") + f"""
+<div class="wrap crumbs"><a href="../index.html">ANA SAYFA</a> &nbsp;/&nbsp; <a href="index.html">GİYİM</a> &nbsp;/&nbsp; <span lang="en">{e(c['name'].upper())}</span></div>
+<section class="section" style="padding-top:48px"><div class="wrap">
+<div class="section-head"><div><span class="eyebrow">— COLLECTION 003</span><h2 class="display" lang="en">{e(c['name'])} <span class="serif">{e(c['line'])}</span></h2></div><p>{e(c['desc'])}</p></div>
+{body}
+<div class="wear-more"><span class="eyebrow">DİĞER KATEGORİLER</span><div class="actions">{other_links}</div></div>
+</div></section>
+""" + foot(root)
 
 
 def index():
@@ -164,6 +257,13 @@ def index():
 <div class="section-head"><div><span class="eyebrow">— COLLECTION 002</span><h2 class="display">Altı baskı <span class="serif">tek hikaye</span></h2></div><p>Her poster 30x40, 40x50 ve 50x70 cm ölçülerde, siyah ahşap çerçevesiyle. Görselin üzerine gel, duvardaki halini gör.</p></div>
 <div class="grid">
 {cards}
+</div>
+</div></section>
+
+<section class="section alt" id="giyim"><div class="wrap">
+<div class="section-head"><div><span class="eyebrow">— COLLECTION 003 · YENİ</span><h2 class="display" lang="en">Art you can wear. <span class="serif">duvardan sokağa</span></h2></div><p>VARN'ın ilk giyim koleksiyonu: oversized boxy tişört, hoodie ve sweatshirt. Sınırlı adetlerle.</p></div>
+<div class="grid">
+{wear_tiles(root)}
 </div>
 </div></section>
 
@@ -262,4 +362,8 @@ if __name__ == "__main__":
     open(os.path.join(here, "index.html"), "w").write(index())
     for i, p in enumerate(PRODUCTS):
         open(os.path.join(here, "urun", p["slug"] + ".html"), "w").write(product(i, p))
-    print("ok:", 1 + len(PRODUCTS), "pages")
+    os.makedirs(os.path.join(here, "giyim"), exist_ok=True)
+    open(os.path.join(here, "giyim", "index.html"), "w").write(wear_index())
+    for c in CATEGORIES:
+        open(os.path.join(here, "giyim", c["slug"] + ".html"), "w").write(wear_category(c))
+    print("ok:", 2 + len(PRODUCTS) + len(CATEGORIES), "pages")

@@ -218,3 +218,25 @@ a:hover{color:var(--orange)}
   .footer .wrap{grid-template-columns:1fr}
   .cta{padding:100px 0}
 }
+
+/* collection 003: giyim */
+.m-only{display:none}
+.tile .card-img img,.wear .card-img img{aspect-ratio:4/5}
+.tile-empty{aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:repeating-linear-gradient(135deg,var(--surface2) 0 14px,var(--surface) 14px 28px)}
+.tile-empty span{font-family:var(--display);font-size:clamp(44px,5vw,76px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--soft);letter-spacing:.02em}
+.tile-empty small{font-size:10px;letter-spacing:.34em;color:var(--orange)}
+.badge{position:absolute;top:14px;left:14px;padding:7px 10px;background:var(--bg);font-size:10px;letter-spacing:.26em;color:var(--orange)}
+.wear-hero{padding:56px 0 24px}
+.wear-hero .wrap{display:flex;flex-direction:column;gap:26px}
+.wear-hero h1{font-size:clamp(64px,9vw,150px);line-height:.86}
+.wear-hero h1 .serif{display:block;font-size:.3em;line-height:1.2;color:var(--soft);margin-top:14px}
+.wear-hero p{margin:0;max-width:560px;font-size:13px;line-height:1.9;color:var(--soft)}
+.soon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.soon-copy{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.soon-copy h2{font-size:clamp(48px,5vw,76px)}
+.soon-copy h2 .serif{display:block;font-size:.45em;color:var(--soft);margin-top:26px}
+.soon-copy p{margin:0;max-width:440px;font-size:13px;line-height:1.9;color:var(--soft)}
+.wear-more{margin-top:96px;border-top:1px solid var(--line);padding-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.footer .wrap{grid-template-columns:2fr 1fr 1fr 1fr 1fr}
+@media (max-width:1000px){.footer .wrap{grid-template-columns:1fr 1fr}.soon{grid-template-columns:1fr}}
+@media (max-width:700px){.m-only{display:inline}.footer .wrap{grid-template-columns:1fr}}
