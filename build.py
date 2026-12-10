@@ -48,6 +48,8 @@ CATEGORIES = [  # slug = sayfa adı (giyim/<slug>.html)
          desc="Oversized, boxy kesim tişörtler. Önde sade bir VARN logosu, arkada koleksiyonun sanat eseri."),
     dict(slug="hoodie", name="Hoodie", acc="hoodie'yi", badge="OVERSIZED FIT", fit="Oversized kesim: düşük omuz, geniş gövde, kanguru cep ve kapüşon. Bol ve rahat durur.", line="Özgün illüstrasyon ve tipografi.",
          desc="Tok kumaş, rahat kesim ve kendi hikâyesini taşıyan büyük arka baskılar."),
+    dict(slug="gomlek", name="Gömlek", acc="gömleği", badge="OVERSIZED FIT", fit="Oversized kesim: düşük omuz, geniş gövde, düğmeli ön ve klasik yaka. Ceket gibi üstte de giyilir.", line="Nakışla anlatılan hikâyeler.",
+         desc="Rahat kesim gömlekler; önde küçük bir işaret, arkada nakışla işlenmiş büyük bir çizim."),
     dict(slug="sweatshirt", name="Sweatshirt", acc="sweatshirt'ü", badge="OVERSIZED FIT", fit="Oversized kesim: düşük omuz, geniş gövde, ribanalı bilek ve etek. Bol ve rahat durur.", line="Sade önler, güçlü arkalar.",
          desc="Önde küçük bir logo, arkada koleksiyonun büyük grafik baskısı."),
 ]
@@ -85,6 +87,16 @@ APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır 
                  ("rcv-model-2", "Siyah Recover sweatshirt giyen model, önden"),
                  ("rcv-beyaz", "Vintage White Recover sweatshirt, ön ve arka"),
                  ("rcv-siyah", "Washed Black Recover sweatshirt, ön ve arka")]),
+    dict(cat="gomlek", slug="nine-wine-wine", name="Nine Wine Wine", line="Someone please call nine WINE WINE.",
+         desc="Arkada nakışla işlenmiş bir çizim: şarap kadehini tutan bir el ve el yazısıyla “someone please call nine WINE WINE”. Önde sol göğüste VA nakışı.",
+         print="Arkada büyük nakış, önde sol göğüste VA nakışı.",
+         price=None, sizes=["S", "M", "L", "XL"],
+         card="nww-model-1", hover="nww-model-2",
+         colors=[("Washed Black", "#2B2927", "nww-siyah")],
+         photos=[("nww-model-1", "Nine Wine Wine gömleği giyen model, sokakta arkadan"),
+                 ("nww-model-2", "Nine Wine Wine gömleğin önü, sol göğüste VA nakışı"),
+                 ("nww-model-3", "Nine Wine Wine gömleği giyen model, barda arkadan"),
+                 ("nww-siyah", "Washed Black Nine Wine Wine gömlek, ön ve arka")]),
     dict(cat="tisort", slug="stonehead", name="Stonehead", line="Cracked, not broken.",
          desc="Arkada büyük bir kolaj: yuvarlak güneş gözlüklü, çatlamış taş bir heykel; arkasında deniz, gökyüzü ve kıvılcım katmanları. Önde sol göğüste küçük VA logosu.",
          print="Arkada büyük kolaj baskı, önde sol göğüste VA logosu.",
@@ -293,7 +305,7 @@ def wear_tiles(root):
 
 def wear_index():
     root = "../"
-    return head("Giyim — VARN Collection 003", "VARN Collection 003: Art you can wear. Oversized boxy tişört, hoodie ve sweatshirt.", root, "giyim/ahc-model-1.jpg") + f"""
+    return head("Giyim — VARN Collection 003", "VARN Collection 003: Art you can wear. Oversized tişört, hoodie, sweatshirt ve gömlek.", root, "giyim/ahc-model-1.jpg") + f"""
 <div class="wrap crumbs"><a href="../index.html">ANA SAYFA</a> &nbsp;/&nbsp; GİYİM</div>
 <section class="wear-hero"><div class="wrap">
 <span class="eyebrow">COLLECTION 003 — ART-DRIVEN STREETWEAR</span>
@@ -301,7 +313,7 @@ def wear_index():
 <p>Çağdaş sanatı ve grafik tasarımı giyime taşıyan ilk VARN koleksiyonu. Oversized, boxy kesimler; önde küçük ama karakterli detaylar, arkada büyük baskılar. Sınırlı adetlerle üretilir.</p>
 </div></section>
 <section class="section" style="padding-top:40px"><div class="wrap">
-<div class="grid">
+<div class="grid grid-4">
 {wear_tiles(root)}
 </div>
 </div></section>
@@ -377,8 +389,8 @@ def index():
 </div></section>
 
 <section class="section alt" id="giyim"><div class="wrap">
-<div class="section-head"><div><span class="eyebrow">— COLLECTION 003 · YENİ</span><h2 class="display" lang="en">Art you can wear. <span class="serif">duvardan sokağa</span></h2></div><p>VARN'ın ilk giyim koleksiyonu: oversized boxy tişört, hoodie ve sweatshirt. Sınırlı adetlerle.</p></div>
-<div class="grid">
+<div class="section-head"><div><span class="eyebrow">— COLLECTION 003 · YENİ</span><h2 class="display" lang="en">Art you can wear. <span class="serif">duvardan sokağa</span></h2></div><p>VARN'ın ilk giyim koleksiyonu: oversized tişört, hoodie, sweatshirt ve gömlek. Sınırlı adetlerle.</p></div>
+<div class="grid grid-4">
 {wear_tiles(root)}
 </div>
 </div></section>
