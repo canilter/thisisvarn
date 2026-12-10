@@ -53,6 +53,7 @@ CATEGORIES = [  # slug = sayfa adı (giyim/<slug>.html)
 ]
 APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır (giyim/<slug>.html).
     dict(cat="tisort", slug="always-hungry-club", name="Always Hungry Club", line="always hungry club.",
+         print="Arkada büyük kolaj baskı, önde sol göğüste VARN logosu.",
          desc="Arkada büyük bir fotoğraf kolajı: buruşuk naylon, bal, kaşık, bir paket ve barkod etiketi, ortasında “always hungry club.” yazısı. Önde sol göğüste sade VARN logosu.",
          price=None,  # TL olarak yaz (ör. 1200). None iken "Fiyat için DM" görünür.
          sizes=["S", "M", "L", "XL"],
@@ -63,7 +64,17 @@ APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır 
                  ("ahc-model-3", "Always Hungry Club tişörtünün önü, sol göğüste VARN logosu"),
                  ("ahc-siyah", "Washed Black Always Hungry Club tişört, ön ve arka"),
                  ("ahc-beyaz", "Vintage White Always Hungry Club tişört, ön ve arka")]),
-    dict(cat="tisort", name="Stonehead", color="Vintage White", card="stonehead", hover="stonehead-on"),
+    dict(cat="tisort", slug="stonehead", name="Stonehead", line="Cracked, not broken.",
+         desc="Arkada büyük bir kolaj: yuvarlak güneş gözlüklü, çatlamış taş bir heykel; arkasında deniz, gökyüzü ve kıvılcım katmanları. Önde sol göğüste küçük VA logosu.",
+         print="Arkada büyük kolaj baskı, önde sol göğüste VA logosu.",
+         price=None, sizes=["S", "M", "L", "XL"],
+         card="sth-model-1", hover="sth-model-3",
+         colors=[("Vintage White", "#E6E1D6", "sth-beyaz"), ("Washed Black", "#2B2927", "sth-siyah")],
+         photos=[("sth-model-1", "Stonehead tişörtü giyen model, arkadan"),
+                 ("sth-model-2", "Stonehead arka baskısının yakın çekimi"),
+                 ("sth-model-3", "Stonehead tişörtünün önü, sol göğüste VA logosu"),
+                 ("sth-beyaz", "Vintage White Stonehead tişört, ön ve arka"),
+                 ("sth-siyah", "Washed Black Stonehead tişört, ön ve arka")]),
 ]
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -173,7 +184,7 @@ def cat_tile(k, c, root):
 def wear_card(a, root):
     pics = f"""<img src="{root}img/giyim/{a['card']}.jpg" alt="{e(a['name'])} tişört" loading="lazy" width="900" height="1125"><img class="wall" src="{root}img/giyim/{a['hover']}.jpg" alt="" loading="lazy">"""
     if a.get("slug"):
-        colors = " · ".join(c[0].upper() for c in a["colors"])
+        colors = f'{len(a["colors"])} RENK' if len(a["colors"]) > 1 else a["colors"][0][0].upper()
         price = tl(a["price"]) if a.get("price") else "FİYAT İÇİN DM"
         return f"""<a class="card wear" href="{root}giyim/{a['slug']}.html">
 <div class="card-img">{pics}<span class="badge">YENİ</span></div>
@@ -246,7 +257,7 @@ def wear_product(a):
 </div>
 <div class="specs">
 <details open><summary>KESİM</summary><p>Oversized, boxy kesim: düşük omuz, geniş ve kısa kollar, düz etek. Bol ve rahat durur.</p></details>
-<details><summary>BASKI</summary><p>Arkada büyük kolaj baskı, önde sol göğüste VARN logosu.</p></details>
+<details><summary>BASKI</summary><p>{e(a["print"])}</p></details>
 <details><summary>SİPARİŞ</summary><p>Collection 003 sınırlı adetlerle üretilir. Stok ve kargo bilgisi için sipariş mesajında sana dönüş yapıyoruz.</p></details>
 </div>
 </div>
