@@ -157,8 +157,9 @@ def head(title, desc, root, og_img, body_class=""):
 <a class="logo" href="{root}index.html"><img src="{root}img/logo.png" alt="VARN" width="560" height="90"></a>
 <nav class="nav nav-right" aria-label="Bilgi">
 <a class="m-only" href="{root}giyim/index.html">GİYİM</a>
+<a class="m-only" href="{root}poster/index.html">TABLO</a>
 <a href="{root}index.html#siparis">SİPARİŞ</a>
-<a href="https://instagram.com/{IG}" target="_blank" rel="noopener">INSTAGRAM</a>
+<a class="d-only" href="https://instagram.com/{IG}" target="_blank" rel="noopener">INSTAGRAM</a>
 </nav>
 </div></header>
 <main>
