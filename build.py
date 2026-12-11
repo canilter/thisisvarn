@@ -449,12 +449,13 @@ def index():
 <div class="hs-foot"><span class="hs-count" id="hs-count" aria-live="polite">01 / {len(HERO):02d}</span><div class="hero-dots hs-dots">{hs_dots}</div><span class="hs-est">VARN — EST. 2026</span></div>
 </section>
 {rail(root)}
-{split(root)}
-
 <section class="statement"><div class="wrap">
 <img class="statement-logo" src="img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186" loading="lazy">
 <p>Sanat duvarda kalmaz. <em>VARN</em>, onu giydiğin, yaşadığın ve paylaştığın her yere taşır.</p>
 </div></section>
+{split(root)}
+
+
 
 <section class="section" id="koleksiyon" style="padding-top:0"><div class="wrap">
 <div class="section-head"><div><span class="eyebrow">— COLLECTION 002</span><h2 class="display">Altı baskı <span class="serif">tek hikaye</span></h2></div><p>Her poster 30x40, 40x50 ve 50x70 cm ölçülerde, siyah ahşap çerçevesiyle. Görselin üzerine gel, duvardaki halini gör.</p></div>
