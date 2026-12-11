@@ -481,7 +481,7 @@ def index():
 
 <section class="section"><div class="wrap">
 <div class="three">
-<div><span class="num">01 — TABLO</span><h3>Baskı ve çerçeve</h3><p>Pigment mürekkep, mat fine art kağıt ve siyah ahşap çerçeve. Siparişe özel basılır, asmaya hazır gelir, {DELIVERY}nde kargoda.</p></div>
+<div><span class="num">01 — TABLO</span><h3>Baskı ve çerçeve</h3><p>Pigment mürekkep, mat fine art kağıt ve siyah ahşap çerçeve. Asmaya hazır gelir, {DELIVERY}nde kargoda.</p></div>
 <div><span class="num">02 — GİYİM</span><h3>Oversized, karakterli</h3><p>Rahat kesimler, büyük arka baskılar ve nakışlar; önde küçük bir işaret. Collection 003 sınırlı adetlerle üretilir.</p></div>
 <div><span class="num">03 — SİPARİŞ</span><h3>Bir mesaj yeter</h3><p>Sepet yok, beklemek yok. Ürün sayfasındaki butona bas, mesajın hazırlansın; ödeme ve kargoyu birlikte netleştirelim.</p></div>
 </div>
@@ -492,7 +492,7 @@ def index():
 <div class="steps">
 <div><b>01</b><h3>ÜRÜNÜNÜ SEÇ</h3><p>Tabloda ölçünü, giyimde renk ve bedenini belirle. İkinci tablonda %10 indirim var.</p></div>
 <div><b>02</b><h3>BİZE YAZ</h3><p>Ürün sayfasındaki butona bas, sipariş mesajın kopyalansın ve Instagram DM açılsın. Ödeme ve adres bilgilerini birlikte netleştiriyoruz.</p></div>
-<div><b>03</b><h3>KAPINDA</h3><p>Siparişin özenle paketlenir ve kargoya verilir. Tablolar siparişe özel basılır ve {DELIVERY}nde kargoda.</p></div>
+<div><b>03</b><h3>KAPINDA</h3><p>Siparişin özenle paketlenir ve kargoya verilir. Tablolar {DELIVERY}nde kargoda.</p></div>
 </div>
 </div></section>
 
@@ -541,7 +541,7 @@ def product(i, p):
 <div class="perk"><b>%10</b><span>İkinci posterinde %10 indirim. Birden fazla poster alacaksan mesajında belirt.</span></div>
 <div class="specs">
 <details open><summary>BASKI VE ÇERÇEVE</summary><p>Pigment mürekkep ile mat fine art kağıda basılır. Siyah ahşap çerçeve, önü korumalı ve asmaya hazır gelir.</p></details>
-<details><summary>TESLİMAT</summary><p>Her poster siparişe özel basılır ve {DELIVERY}nde kargoya verilir. Kargo takip bilgisi sana mesajla iletilir.</p></details>
+<details><summary>TESLİMAT</summary><p>Her poster {DELIVERY}nde kargoya verilir. Kargo takip bilgisi sana mesajla iletilir.</p></details>
 <details><summary>PAKETLEME</summary><p>Köşe korumalı sağlam kutuda, özenle paketlenerek gönderilir.</p></details>
 </div>
 </div>
