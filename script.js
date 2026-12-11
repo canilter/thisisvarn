@@ -321,7 +321,7 @@
     if (bar) document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px');
   }
   function onScroll() {
-    header.classList.toggle('solid', hs.getBoundingClientRect().bottom < header.offsetHeight + 1);
+    header.classList.toggle('solid', window.scrollY > 40);
   }
   measure(); onScroll();
   window.addEventListener('resize', function () { measure(); onScroll(); });
@@ -363,4 +363,21 @@
     if (Math.abs(dx) > 50) { show(i + (dx < 0 ? 1 : -1)); start(); }
   });
   show(0); start();
+})();
+
+// Home: product rail arrows
+(function () {
+  var rail = document.querySelector('.rail');
+  if (!rail) return;
+  var prev = document.querySelector('.rail-prev'), next = document.querySelector('.rail-next');
+  function step() { var c = rail.querySelector('.r-card'); return c ? (c.offsetWidth + 22) * Math.max(1, Math.floor(rail.clientWidth / (c.offsetWidth + 22))) : rail.clientWidth; }
+  function upd() {
+    prev.disabled = rail.scrollLeft <= 4;
+    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+  }
+  prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  next.addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: 'smooth' }); });
+  rail.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
+  upd();
 })();

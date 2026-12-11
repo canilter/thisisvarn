@@ -353,6 +353,33 @@ def wear_category(c):
 """ + foot(root)
 
 
+def rail(root):
+    cards = []
+    for a in APPAREL:
+        if not a.get("slug"):
+            continue
+        cat = next(c for c in CATEGORIES if c["slug"] == a["cat"])
+        price = tl(a["price"]) if a.get("price") else "Fiyat için DM"
+        sw = "".join(f'<i style="background:{hx}" title="{e(n)}"></i>' for n, hx, _ in a["colors"])
+        cards.append(f"""<a class="r-card" href="{root}giyim/{a['slug']}.html">
+<div class="r-img"><img src="{root}img/giyim/{a['card']}.jpg" alt="{e(a['name'])} {e(cat['name'].lower())}" loading="lazy"><img class="r-alt" src="{root}img/giyim/{a['hover']}.jpg" alt="" loading="lazy"></div>
+<div class="r-meta"><span class="r-name"><span lang="en">{e(a['name'].upper())}</span> {e(cat['name'].upper())}</span><span class="r-plus" aria-hidden="true">+</span>
+<span class="r-price">{price}</span><span class="r-sw" aria-label="{len(a['colors'])} renk">{sw}</span></div>
+</a>""")
+    for p in PRODUCTS:
+        cards.append(f"""<a class="r-card" href="{root}urun/{p['slug']}.html">
+<div class="r-img"><img src="{root}img/{p['slug']}-sm.jpg" alt="{e(p['name'])} posteri" loading="lazy"><img class="r-alt" src="{root}img/{p['slug']}-duvar.jpg" alt="" loading="lazy"></div>
+<div class="r-meta"><span class="r-name"><span lang="en">{e(p['name'].upper())}</span> POSTER</span><span class="r-plus" aria-hidden="true">+</span>
+<span class="r-price">{tl(PRICES[0][1])}'den</span><span class="r-sw"></span></div>
+</a>""")
+    return f"""<section class="rail-sec" aria-label="Ürünler"><div class="rail-wrap">
+<div class="rail-head"><span class="eyebrow">YENİ GELENLER — COLLECTION 003 &amp; 002</span><div class="rail-arrows"><button type="button" class="rail-prev" aria-label="Önceki ürünler"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" class="rail-next" aria-label="Sonraki ürünler"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div>
+<div class="rail" tabindex="0">
+{chr(10).join(cards)}
+</div>
+</div></section>"""
+
+
 def index():
     root = ""
     cards = "\n".join(card(p, root) for p in PRODUCTS)
@@ -385,6 +412,7 @@ def index():
 {hs_slides}
 <div class="hs-foot"><span class="hs-count" id="hs-count" aria-live="polite">01 / {len(HERO):02d}</span><div class="hero-dots hs-dots">{hs_dots}</div><span class="hs-est">VARN — EST. 2026</span></div>
 </section>
+{rail(root)}
 
 <section class="statement"><div class="wrap">
 <img class="statement-logo" src="img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186" loading="lazy">
