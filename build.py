@@ -389,12 +389,12 @@ def split(root):
         sl = "".join(f'<img class="sp-slide{" active" if k == 0 else ""}" src="{root}{src}" alt="" loading="lazy">' for k, src in enumerate(imgs))
         return f"""<a class="sp {cls}" href="{href}" aria-label="{e(label)}">
 <div class="sp-slides">{sl}</div>
-<div class="sp-copy"><span class="display" lang="en">{e(title)}</span><span class="sp-link">{e(link)}</span></div>
+<div class="sp-copy"><span class="display">{e(title)}</span><span class="sp-link">{e(link)}</span></div>
 </a>"""
     posters = [f"img/{p['slug']}-duvar.jpg" for p in PRODUCTS]
     return f"""<section class="split" aria-label="Koleksiyonlar">
-{panel("sp-left", SPLIT_003, "Collection 003", "GİYİM · KEŞFET", root + "giyim/index.html", "Collection 003 giyim koleksiyonunu keşfet")}
-{panel("sp-right", posters, "Collection 002", "POSTER · KEŞFET", root + "poster/index.html", "Collection 002 poster koleksiyonunu keşfet")}
+{panel("sp-left", SPLIT_003, "Giyim", "COLLECTION 003 · KEŞFET", root + "giyim/index.html", "Collection 003 giyim koleksiyonunu keşfet")}
+{panel("sp-right", posters, "Tablo", "COLLECTION 002 · KEŞFET", root + "poster/index.html", "Collection 002 poster koleksiyonunu keşfet")}
 </section>"""
 
 
