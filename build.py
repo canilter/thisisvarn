@@ -145,7 +145,7 @@ def head(title, desc, root, og_img, body_class=""):
 <link rel="stylesheet" href="{root}style.css?v={ver('style.css')}">
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
-<div class="bar">TABLOLARDA {OFFER_UP}<b>·</b>SİPARİŞE ÖZEL BASILIR<b>·</b>{DELIVERY_UP}NDE KARGODA</div>
+<div class="bar">TABLOLARDA {OFFER_UP}<b>·</b>LİMİTLİ ÜRÜNLER<b>·</b>{DELIVERY_UP}NDE KARGODA</div>
 <header class="header"><div class="wrap">
 <nav class="nav nav-left" aria-label="Kategoriler">
 <a href="{root}giyim/tisort.html">T-SHIRT</a>
