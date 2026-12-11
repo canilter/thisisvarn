@@ -90,7 +90,7 @@ APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır 
     dict(cat="gomlek", slug="nine-wine-wine", name="Nine Wine Wine", line="Someone please call nine WINE WINE.",
          desc="Arkada nakışla işlenmiş bir çizim: şarap kadehini tutan bir el ve el yazısıyla “someone please call nine WINE WINE”. Önde sol göğüste VA nakışı.",
          print="Arkada büyük nakış, önde sol göğüste VA nakışı.",
-         price=2500, sizes=["S", "M", "L", "XL"],
+         price=3500, sizes=["S", "M", "L", "XL"],
          card="nww-model-1", hover="nww-model-2",
          colors=[("Washed Black", "#2B2927", "nww-siyah")],
          photos=[("nww-model-1", "Nine Wine Wine gömleği giyen model, sokakta arkadan"),
