@@ -461,12 +461,7 @@ def index():
 
 
 
-<section class="section alt" id="giyim"><div class="wrap">
-<div class="section-head"><div><span class="eyebrow">— COLLECTION 003 · YENİ</span><h2 class="display" lang="en">Art you can wear. <span class="serif">duvardan sokağa</span></h2></div><p>VARN'ın ilk giyim koleksiyonu: oversized tişört, hoodie, sweatshirt ve gömlek. Sınırlı adetlerle.</p></div>
-<div class="grid grid-4">
-{wear_tiles(root)}
-</div>
-</div></section>
+
 
 <section class="offer" id="teklif"><div class="wrap">
 <div class="offer-big"><strong>%10</strong><span>ikinci posterinde indirim</span></div>
