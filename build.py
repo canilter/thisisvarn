@@ -48,10 +48,10 @@ CATEGORIES = [  # slug = sayfa adı (giyim/<slug>.html)
          desc="Oversized, boxy kesim tişörtler. Önde sade bir VARN logosu, arkada koleksiyonun sanat eseri."),
     dict(slug="hoodie", name="Hoodie", acc="hoodie'yi", badge="OVERSIZED FIT", fit="Oversized kesim: düşük omuz, geniş gövde, kanguru cep ve kapüşon. Bol ve rahat durur.", line="Özgün illüstrasyon ve tipografi.",
          desc="Tok kumaş, rahat kesim ve kendi hikâyesini taşıyan büyük arka baskılar."),
-    dict(slug="gomlek", name="Gömlek", acc="gömleği", badge="OVERSIZED FIT", fit="Oversized kesim: düşük omuz, geniş gövde, düğmeli ön ve klasik yaka. Ceket gibi üstte de giyilir.", line="Nakışla anlatılan hikâyeler.",
-         desc="Rahat kesim gömlekler; önde küçük bir işaret, arkada nakışla işlenmiş büyük bir çizim."),
     dict(slug="sweatshirt", name="Sweatshirt", acc="sweatshirt'ü", badge="OVERSIZED FIT", fit="Oversized kesim: düşük omuz, geniş gövde, ribanalı bilek ve etek. Bol ve rahat durur.", line="Sade önler, güçlü arkalar.",
          desc="Önde küçük bir logo, arkada koleksiyonun büyük grafik baskısı."),
+    dict(slug="gomlek", name="Gömlek", acc="gömleği", badge="OVERSIZED FIT", fit="Oversized kesim: düşük omuz, geniş gövde, düğmeli ön ve klasik yaka. Ceket gibi üstte de giyilir.", line="Nakışla anlatılan hikâyeler.",
+         desc="Rahat kesim gömlekler; önde küçük bir işaret, arkada nakışla işlenmiş büyük bir çizim."),
 ]
 APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır (giyim/<slug>.html).
     dict(cat="tisort", slug="always-hungry-club", name="Always Hungry Club", line="always hungry club.",
@@ -114,8 +114,8 @@ HERO = [  # görsel, odak noktası, başlık, alt yazı, bağlantı, buton yazı
     ("img/giyim/grup-1.jpg", "50% 42%", "COLLECTION 003", "Art you can wear.", "giyim/index.html", "KOLEKSİYONU KEŞFET"),
     ("img/giyim/ahc-model-1.jpg", "50% 40%", "T-SHIRT", "Always Hungry Club", "giyim/tisort.html", "T-SHIRT'LERİ KEŞFET"),
     ("img/giyim/mre-model-1.jpg", "50% 48%", "HOODIE", "Money Rules Everything", "giyim/hoodie.html", "HOODIE'LERİ KEŞFET"),
-    ("img/giyim/nww-model-1.jpg", "50% 52%", "GÖMLEK", "Someone please call nine WINE WINE", "giyim/gomlek.html", "GÖMLEKLERİ KEŞFET"),
     ("img/giyim/rcv-model-1.jpg", "50% 50%", "SWEATSHIRT", "Recover", "giyim/sweatshirt.html", "SWEATSHIRT'LERİ KEŞFET"),
+    ("img/giyim/nww-model-1.jpg", "50% 52%", "GÖMLEK", "Someone please call nine WINE WINE", "giyim/gomlek.html", "GÖMLEKLERİ KEŞFET"),
     ("img/floating-room-duvar.jpg", "50% 55%", "POSTER", "Collection 002", "#koleksiyon", "POSTERLERİ KEŞFET"),
 ]
 
@@ -147,10 +147,12 @@ def head(title, desc, root, og_img, body_class=""):
 <body{f' class="{body_class}"' if body_class else ''}>
 <div class="bar">{OFFER_UP}<b>·</b>SİPARİŞE ÖZEL BASILIR<b>·</b>{DELIVERY_UP}NDE KARGODA</div>
 <header class="header"><div class="wrap">
-<nav class="nav nav-left" aria-label="Koleksiyon">
-<a href="{root}poster/index.html">POSTER</a>
-<a href="{root}giyim/index.html">GİYİM</a>
-<a href="{root}index.html#duvarda">DUVARDA</a>
+<nav class="nav nav-left" aria-label="Kategoriler">
+<a href="{root}giyim/tisort.html">T-SHIRTS</a>
+<a href="{root}giyim/hoodie.html">HOODIES</a>
+<a href="{root}giyim/sweatshirt.html">SWEATSHIRTS</a>
+<a href="{root}giyim/gomlek.html">GÖMLEK</a>
+<a href="{root}poster/index.html">TABLOLAR</a>
 </nav>
 <a class="logo" href="{root}index.html"><img src="{root}img/logo.png" alt="VARN" width="560" height="90"></a>
 <nav class="nav nav-right" aria-label="Bilgi">

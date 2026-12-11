@@ -363,3 +363,5 @@ a:hover{color:var(--orange)}
 .sp:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
 @media (prefers-reduced-motion:reduce){.sp-slide{transition:opacity .6s;transform:none}}
 @media (max-width:700px){.split{grid-template-columns:1fr}.sp{height:auto;aspect-ratio:4/5}}
+@media (max-width:1240px){.nav-left{gap:18px}}
+@media (max-width:1100px){.nav-left{gap:13px;font-size:10px;letter-spacing:.18em}}
