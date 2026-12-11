@@ -12,7 +12,7 @@
     var s = selected();
     if (kind) {
       var c = document.querySelector('input[name="color"]:checked');
-      return 'Merhaba! ' + name + ' ' + kind + ' ' + (c ? c.value + ' renk, ' : '') + (s ? s.size + ' beden ' : '') + 'olarak sipariş etmek istiyorum.';
+      return 'Merhaba! ' + name + ' ' + kind + ' ' + (c ? c.value + ' renk, ' : '') + (s ? s.size + ' beden ' : '') + 'olarak sipariş etmek istiyorum.' + (product.getAttribute('data-price') ? ' (' + product.getAttribute('data-price') + ')' : '');
     }
     return s ? 'Merhaba! ' + name + ' posterini ' + s.size + ' (' + s.price + ') olarak sipariş etmek istiyorum.' : 'Merhaba!';
   }

@@ -57,7 +57,7 @@ APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır 
     dict(cat="tisort", slug="always-hungry-club", name="Always Hungry Club", line="always hungry club.",
          print="Arkada büyük kolaj baskı, önde sol göğüste VARN logosu.",
          desc="Arkada büyük bir fotoğraf kolajı: buruşuk naylon, bal, kaşık, bir paket ve barkod etiketi, ortasında “always hungry club.” yazısı. Önde sol göğüste sade VARN logosu.",
-         price=None,  # TL olarak yaz (ör. 1200). None iken "Fiyat için DM" görünür.
+         price=1100,  # TL
          sizes=["S", "M", "L", "XL"],
          card="ahc-model-1", hover="ahc-model-3",
          colors=[("Washed Black", "#2B2927", "ahc-siyah"), ("Vintage White", "#E6E1D6", "ahc-beyaz")],
@@ -69,7 +69,7 @@ APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır 
     dict(cat="hoodie", slug="money-rules-everything", name="Money Rules Everything", line="Everything has a price.",
          desc="Arkada büyük bir baskı: bir banknottan alınmış gözler, kalın harflerle “Money Everything” ve araya kırmızı el yazısıyla “Rules”. Önde sol göğüste küçük VA logosu.",
          print="Arkada büyük baskı, önde sol göğüste VA logosu.",
-         price=None, sizes=["S", "M", "L", "XL"],
+         price=1900, sizes=["S", "M", "L", "XL"],
          card="mre-model-1", hover="mre-model-3",
          colors=[("Vintage White", "#E6E1D6", "mre-beyaz"), ("Washed Black", "#2B2927", "mre-siyah")],
          photos=[("mre-model-1", "Money Rules Everything hoodie giyen model, arkadan"),
@@ -80,7 +80,7 @@ APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır 
     dict(cat="sweatshirt", slug="recover", name="Recover", line="Recovery isn’t a pause. It’s part of the process.",
          desc="Arkada büyük baskı: fırça darbesiyle yazılmış “RECOVER”, “VARN Archive Unit 002” etiketi, hedef ve dünya ikonları, barkod ve kısa bir manifesto. Önde göğsün ortasında küçük VA logosu.",
          print="Arkada büyük grafik baskı, önde göğüs ortasında VA logosu.",
-         price=None, sizes=["S", "M", "L", "XL"],
+         price=1800, sizes=["S", "M", "L", "XL"],
          card="rcv-model-1", hover="rcv-model-2",
          colors=[("Vintage White", "#E6E1D6", "rcv-beyaz"), ("Washed Black", "#2B2927", "rcv-siyah")],
          photos=[("rcv-model-1", "Recover sweatshirt giyen model, arkadan"),
@@ -90,7 +90,7 @@ APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır 
     dict(cat="gomlek", slug="nine-wine-wine", name="Nine Wine Wine", line="Someone please call nine WINE WINE.",
          desc="Arkada nakışla işlenmiş bir çizim: şarap kadehini tutan bir el ve el yazısıyla “someone please call nine WINE WINE”. Önde sol göğüste VA nakışı.",
          print="Arkada büyük nakış, önde sol göğüste VA nakışı.",
-         price=None, sizes=["S", "M", "L", "XL"],
+         price=2500, sizes=["S", "M", "L", "XL"],
          card="nww-model-1", hover="nww-model-2",
          colors=[("Washed Black", "#2B2927", "nww-siyah")],
          photos=[("nww-model-1", "Nine Wine Wine gömleği giyen model, sokakta arkadan"),
@@ -100,7 +100,7 @@ APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır 
     dict(cat="tisort", slug="stonehead", name="Stonehead", line="Cracked, not broken.",
          desc="Arkada büyük bir kolaj: yuvarlak güneş gözlüklü, çatlamış taş bir heykel; arkasında deniz, gökyüzü ve kıvılcım katmanları. Önde sol göğüste küçük VA logosu.",
          print="Arkada büyük kolaj baskı, önde sol göğüste VA logosu.",
-         price=None, sizes=["S", "M", "L", "XL"],
+         price=1100, sizes=["S", "M", "L", "XL"],
          card="sth-model-1", hover="sth-model-3",
          colors=[("Vintage White", "#E6E1D6", "sth-beyaz"), ("Washed Black", "#2B2927", "sth-siyah")],
          photos=[("sth-model-1", "Stonehead tişörtü giyen model, arkadan"),
@@ -272,7 +272,7 @@ def wear_product(a):
 </div></section>""" if others else ""
     return head(f"{a['name']} — VARN Collection 003", f"{a['name']} oversized {cat['name'].lower()}. VARN Collection 003: Art you can wear.", root, f"giyim/{p0[0]}.jpg") + f"""
 <div class="wrap crumbs"><a href="../index.html">ANA SAYFA</a> &nbsp;/&nbsp; <a href="index.html">GİYİM</a> &nbsp;/&nbsp; <a href="{cat['slug']}.html" lang="en">{e(cat['name'].upper())}</a></div>
-<section class="wrap product" data-product="{e(a['name'])}" data-kind="{e(cat['acc'])}">
+<section class="wrap product" data-product="{e(a['name'])}" data-kind="{e(cat['acc'])}" data-price="{tl(a['price']) if a.get('price') else ''}">
 <div class="gallery">
 <div class="stage wear-stage"><img id="stage" src="../img/giyim/{p0[0]}.jpg" alt="{e(p0[1])}"><button type="button" class="zoom-btn" data-zoom aria-label="Görseli büyüt ve yakınlaştır"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4M11 8v6M8 11h6"></path></svg><span>YAKINLAŞTIR</span></button></div>
 <div class="thumbs">
