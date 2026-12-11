@@ -263,7 +263,7 @@ def wear_product(a):
 <div class="wrap crumbs"><a href="../index.html">ANA SAYFA</a> &nbsp;/&nbsp; <a href="index.html">GİYİM</a> &nbsp;/&nbsp; <a href="{cat['slug']}.html" lang="en">{e(cat['name'].upper())}</a></div>
 <section class="wrap product" data-product="{e(a['name'])}" data-kind="{e(cat['acc'])}">
 <div class="gallery">
-<div class="stage wear-stage"><img id="stage" src="../img/giyim/{p0[0]}.jpg" alt="{e(p0[1])}"></div>
+<div class="stage wear-stage"><img id="stage" src="../img/giyim/{p0[0]}.jpg" alt="{e(p0[1])}"><button type="button" class="zoom-btn" data-zoom aria-label="Görseli büyüt ve yakınlaştır"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4M11 8v6M8 11h6"></path></svg><span>YAKINLAŞTIR</span></button></div>
 <div class="thumbs">
 {thumbs}
 </div>
@@ -443,7 +443,7 @@ def product(i, p):
 <div class="wrap crumbs"><a href="../index.html">ANA SAYFA</a> &nbsp;/&nbsp; <a href="../index.html#koleksiyon">COLLECTION 002</a> &nbsp;/&nbsp; {p['no']}</div>
 <section class="wrap product" data-product="{e(p['name'])}">
 <div class="gallery">
-<div class="stage"><img id="stage" src="../img/{p['slug']}.jpg" alt="{e(p['name'])} posteri" width="1024" height="1536"></div>
+<div class="stage"><img id="stage" src="../img/{p['slug']}.jpg" alt="{e(p['name'])} posteri" width="1024" height="1536"><button type="button" class="zoom-btn" data-zoom aria-label="Görseli büyüt ve yakınlaştır"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4M11 8v6M8 11h6"></path></svg><span>YAKINLAŞTIR</span></button></div>
 <div class="thumbs">
 <button type="button" aria-pressed="true" aria-label="Posteri göster" data-src="../img/{p['slug']}.jpg" data-alt="{e(p['name'])} posteri"><img src="../img/{p['slug']}-sm.jpg" alt=""></button>
 <button type="button" aria-pressed="false" aria-label="Duvardaki halini göster" data-src="../img/{p['slug']}-duvar.jpg" data-alt="{e(p['name'])} posteri bir mekânda"><img src="../img/{p['slug']}-duvar.jpg" alt=""></button>

@@ -252,3 +252,26 @@ a:hover{color:var(--orange)}
 .grid-4 .card-title{font-size:24px}
 @media (max-width:1000px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.grid-4{grid-template-columns:1fr}}
+
+/* image zoom */
+.stage{position:relative}
+#stage{cursor:zoom-in}
+.zoom-btn{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line2);background:rgba(15,15,14,.78);backdrop-filter:blur(6px);color:var(--text);font-family:var(--mono);font-size:10px;letter-spacing:.24em;cursor:pointer;transition:border-color .2s,color .2s}
+.zoom-btn:hover{border-color:var(--text);color:var(--orange)}
+.zoom-btn:focus-visible,.lb button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.lb{position:fixed;inset:0;z-index:100;background:#0A0A09;display:flex;flex-direction:column}
+.lb[hidden]{display:none!important}
+.lb-top,.lb-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;font-size:10px;letter-spacing:.24em;color:var(--muted)}
+.lb-stage{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:zoom-in;user-select:none}
+.lb-stage.zoomed{cursor:grab}
+.lb-stage.dragging{cursor:grabbing}
+.lb-img{position:absolute;left:50%;top:50%;max-width:calc(100% - 40px);max-height:calc(100% - 20px);transform-origin:center;will-change:transform;-webkit-user-drag:none;pointer-events:none}
+.lb-stage.anim .lb-img{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.lb button{min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--line2);background:transparent;color:var(--text);font-family:var(--mono);font-size:16px;cursor:pointer}
+.lb button:hover{border-color:var(--text)}
+.lb button:disabled{opacity:.3;cursor:default}
+.lb-tools{display:flex;gap:8px;align-items:center}
+.lb-level{min-width:52px;text-align:center;color:var(--soft)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,15,14,.7)!important}
+.lb-prev{left:16px}.lb-next{right:16px}
+@media (max-width:700px){.lb-hint{display:none}.zoom-btn span{display:none}.zoom-btn{padding:0 13px}}
