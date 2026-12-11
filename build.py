@@ -148,7 +148,7 @@ def head(title, desc, root, og_img, body_class=""):
 <div class="bar">{OFFER_UP}<b>·</b>SİPARİŞE ÖZEL BASILIR<b>·</b>{DELIVERY_UP}NDE KARGODA</div>
 <header class="header"><div class="wrap">
 <nav class="nav nav-left" aria-label="Koleksiyon">
-<a href="{root}index.html#koleksiyon">POSTER</a>
+<a href="{root}poster/index.html">POSTER</a>
 <a href="{root}giyim/index.html">GİYİM</a>
 <a href="{root}index.html#duvarda">DUVARDA</a>
 </nav>
@@ -380,6 +380,42 @@ def rail(root):
 </div></section>"""
 
 
+SPLIT_003 = ["img/giyim/grup-1.jpg", "img/giyim/ahc-model-1.jpg", "img/giyim/mre-model-1.jpg", "img/giyim/nww-model-1.jpg",
+             "img/giyim/rcv-model-1.jpg", "img/giyim/sth-model-1.jpg"]
+
+
+def split(root):
+    def panel(cls, imgs, title, link, href, label):
+        sl = "".join(f'<img class="sp-slide{" active" if k == 0 else ""}" src="{root}{src}" alt="" loading="lazy">' for k, src in enumerate(imgs))
+        return f"""<a class="sp {cls}" href="{href}" aria-label="{e(label)}">
+<div class="sp-slides">{sl}</div>
+<div class="sp-copy"><span class="display" lang="en">{e(title)}</span><span class="sp-link">{e(link)}</span></div>
+</a>"""
+    posters = [f"img/{p['slug']}-duvar.jpg" for p in PRODUCTS]
+    return f"""<section class="split" aria-label="Koleksiyonlar">
+{panel("sp-left", SPLIT_003, "Collection 003", "GİYİM · KEŞFET", root + "giyim/index.html", "Collection 003 giyim koleksiyonunu keşfet")}
+{panel("sp-right", posters, "Collection 002", "POSTER · KEŞFET", root + "poster/index.html", "Collection 002 poster koleksiyonunu keşfet")}
+</section>"""
+
+
+def poster_index():
+    root = "../"
+    cards = "\n".join(card(p, root) for p in PRODUCTS)
+    return head("Collection 002 — VARN Poster", f"VARN Collection 002: altı poster, 30x40, 40x50 ve 50x70 cm, siyah ahşap çerçeveyle. {DELIVERY}nde kargoda.", root, "the-other-side.jpg") + f"""
+<div class="wrap crumbs"><a href="../index.html">ANA SAYFA</a> &nbsp;/&nbsp; POSTER</div>
+<section class="wear-hero"><div class="wrap">
+<span class="eyebrow">COLLECTION 002 — 6 BASKI</span>
+<h1 class="display" lang="en">Collection 002<span class="serif">Altı baskı, tek hikâye.</span></h1>
+<p>Görülmeyen bina cepheleri, boş kalmayan motel odaları, yerde duramayan bir oda ve hâlâ bir yerlerde dolaşan kayıp bir frekans. Her poster 30x40, 40x50 ve 50x70 cm ölçülerde, siyah ahşap çerçevesiyle. Görselin üzerine gel, duvardaki halini gör.</p>
+</div></section>
+<section class="section" style="padding-top:40px"><div class="wrap">
+<div class="grid">
+{cards}
+</div>
+</div></section>
+""" + foot(root)
+
+
 def index():
     root = ""
     cards = "\n".join(card(p, root) for p in PRODUCTS)
@@ -413,6 +449,7 @@ def index():
 <div class="hs-foot"><span class="hs-count" id="hs-count" aria-live="polite">01 / {len(HERO):02d}</span><div class="hero-dots hs-dots">{hs_dots}</div><span class="hs-est">VARN — EST. 2026</span></div>
 </section>
 {rail(root)}
+{split(root)}
 
 <section class="statement"><div class="wrap">
 <img class="statement-logo" src="img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186" loading="lazy">
@@ -478,7 +515,7 @@ def product(i, p):
     prev_p, next_p = PRODUCTS[i - 1], PRODUCTS[(i + 1) % len(PRODUCTS)]
     rel = "\n".join(card(PRODUCTS[(i + k) % len(PRODUCTS)], root) for k in (1, 2, 3))
     return head(f"{p['name']} — VARN Collection 002", f"{p['name']}: {p['line']} VARN Collection 002, {p['no']}/06. {tl(PRICES[0][1])}'den başlayan fiyatlarla.", root, f"{p['slug']}.jpg") + f"""
-<div class="wrap crumbs"><a href="../index.html">ANA SAYFA</a> &nbsp;/&nbsp; <a href="../index.html#koleksiyon">COLLECTION 002</a> &nbsp;/&nbsp; {p['no']}</div>
+<div class="wrap crumbs"><a href="../index.html">ANA SAYFA</a> &nbsp;/&nbsp; <a href="../poster/index.html">COLLECTION 002</a> &nbsp;/&nbsp; {p['no']}</div>
 <section class="wrap product" data-product="{e(p['name'])}">
 <div class="gallery">
 <div class="stage"><img id="stage" src="../img/{p['slug']}.jpg" alt="{e(p['name'])} posteri" width="1024" height="1536"><button type="button" class="zoom-btn" data-zoom aria-label="Görseli büyüt ve yakınlaştır"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4M11 8v6M8 11h6"></path></svg><span>YAKINLAŞTIR</span></button></div>
@@ -528,6 +565,8 @@ if __name__ == "__main__":
     open(os.path.join(here, "index.html"), "w").write(index())
     for i, p in enumerate(PRODUCTS):
         open(os.path.join(here, "urun", p["slug"] + ".html"), "w").write(product(i, p))
+    os.makedirs(os.path.join(here, "poster"), exist_ok=True)
+    open(os.path.join(here, "poster", "index.html"), "w").write(poster_index())
     os.makedirs(os.path.join(here, "giyim"), exist_ok=True)
     open(os.path.join(here, "giyim", "index.html"), "w").write(wear_index())
     for c in CATEGORIES:

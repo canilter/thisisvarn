@@ -381,3 +381,18 @@
   window.addEventListener('resize', upd);
   upd();
 })();
+
+// Home: collection panels rotate their photos (left and right offset)
+(function () {
+  [].slice.call(document.querySelectorAll('.sp')).forEach(function (panel, n) {
+    var slides = [].slice.call(panel.querySelectorAll('.sp-slide'));
+    if (slides.length < 2) return;
+    var i = 0;
+    function next() {
+      slides[i].classList.remove('active');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('active');
+    }
+    setTimeout(function () { setInterval(function () { if (!document.hidden) next(); }, 4800); }, n * 2400);
+  });
+})();
