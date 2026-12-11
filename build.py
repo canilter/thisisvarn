@@ -362,19 +362,19 @@ def index():
     hero_dots = "".join(
         f'<button type="button" class="hero-dot{' active' if k == 0 else ''}" aria-label="{e(p['name'])} görseline geç"><i></i></button>'
         for k, p in enumerate(PRODUCTS))
-    return head("VARN — Contemporary Wall Art · Collection 002", f"VARN, modern mekânlar için urban duvar posterleri. Collection 002: altı yeni baskı, siparişe özel basılır, {DELIVERY}nde kargoda.", root, "the-other-side.jpg") + f"""
-<section class="hero">
-{hero_slides}
-<div class="wrap">
-<div class="hero-copy">
-<span class="eyebrow">COLLECTION 002 — 6 YENİ BASKI</span>
-<h1 class="display" lang="en">Collection 002<span class="serif hero-sub">Independent brand creating art, design &amp; lifestyle pieces.</span></h1>
-<p>Görülmeyen bina cepheleri, boş kalmayan motel odaları, yerde duramayan bir oda ve hâlâ bir yerlerde dolaşan kayıp bir frekans.</p>
-<div class="actions"><a class="btn btn-solid" href="#koleksiyon">KOLEKSİYONU KEŞFET</a><a class="btn" href="#duvarda">DUVARDA GÖR</a></div>
-</div>
-<div class="meta-row"><span>EST. 2026</span><span>36.1699° N · 44.0090° E</span><span>{DELIVERY_UP}NDE KARGODA</span><div class="hero-nav"><a id="hero-label" href="urun/{PRODUCTS[0]['slug']}.html" lang="en">01 / 06 — {PRODUCTS[0]['name'].upper()}</a><div class="hero-dots">{hero_dots}</div></div></div>
-</div>
+    return head("VARN — Art, design & lifestyle pieces", f"VARN: bağımsız bir sanat, tasarım ve yaşam markası. Duvar posterleri (Collection 002) ve art-driven streetwear (Collection 003).", root, "giyim/grup-1.jpg") + f"""
+<section class="collage" aria-label="VARN fotoğraf kolajı">
+<a class="c-main" href="giyim/index.html"><img src="img/giyim/grup-1.jpg" alt="VARN tişört ve hoodie giyen üç kişi bir koltukta" width="1448" height="1086" fetchpriority="high">
+<div class="c-copy">
+<span class="eyebrow">VARN — EST. 2026</span>
+<h1 class="display" lang="en">Independent brand<span class="serif">creating art, design &amp; lifestyle pieces.</span></h1>
+</div></a>
+<a class="c-a" href="giyim/always-hungry-club.html"><img src="img/giyim/ahc-model-1.jpg" alt="Always Hungry Club tişört" loading="eager"><span class="c-cap" lang="en">ALWAYS HUNGRY CLUB</span></a>
+<a class="c-b" href="urun/floating-room.html"><img src="img/floating-room-duvar.jpg" alt="Floating Room posteri bir mekânda" style="object-position:50% 55%"><span class="c-cap" lang="en">FLOATING ROOM — POSTER</span></a>
+<a class="c-c" href="giyim/recover.html"><img src="img/giyim/rcv-model-1.jpg" alt="Recover sweatshirt" style="object-position:50% 40%"><span class="c-cap" lang="en">RECOVER</span></a>
+<a class="c-d" href="giyim/money-rules-everything.html"><img src="img/giyim/mre-model-1.jpg" alt="Money Rules Everything hoodie" style="object-position:50% 35%"><span class="c-cap" lang="en">MONEY RULES EVERYTHING</span></a>
 </section>
+<div class="wrap collage-bar"><span>COLLECTION 002 · POSTER</span><span>COLLECTION 003 · GİYİM</span><div class="actions"><a class="btn btn-solid" href="giyim/index.html">GİYİMİ KEŞFET</a><a class="btn" href="#koleksiyon">POSTERLER</a></div></div>
 
 <section class="statement"><div class="wrap">
 <img class="statement-logo" src="img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186" loading="lazy">

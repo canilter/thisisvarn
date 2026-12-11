@@ -275,3 +275,20 @@ a:hover{color:var(--orange)}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,15,14,.7)!important}
 .lb-prev{left:16px}.lb-next{right:16px}
 @media (max-width:700px){.lb-hint{display:none}.zoom-btn span{display:none}.zoom-btn{padding:0 13px}}
+
+/* home photo collage */
+.collage{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;padding:8px;height:min(90vh,880px);min-height:620px}
+.collage a{position:relative;overflow:hidden;display:block;background:var(--surface)}
+.collage img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.collage a:hover img{transform:scale(1.035)}
+.c-main{grid-row:span 2}
+.c-main::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,15,14,.85) 0%,rgba(15,15,14,.25) 38%,rgba(15,15,14,0) 60%);pointer-events:none}
+.c-copy{position:absolute;left:36px;right:36px;bottom:34px;z-index:1;display:flex;flex-direction:column;gap:18px;color:var(--text)}
+.c-copy h1{font-size:clamp(54px,6.4vw,112px);line-height:.86}
+.c-copy h1 .serif{display:block;font-size:.36em;line-height:1.15;color:var(--soft);margin-top:12px;max-width:560px}
+.c-copy .eyebrow{color:var(--soft)}
+.c-cap{position:absolute;left:14px;bottom:12px;font-size:10px;letter-spacing:.26em;color:var(--text);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.collage-bar{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding-top:26px;padding-bottom:26px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.26em;color:var(--muted)}
+.collage-bar .actions{margin-left:auto}
+@media (max-width:1000px){.collage{grid-template-columns:1fr 1fr;grid-template-rows:none;height:auto;min-height:0}.c-main{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}.collage a:not(.c-main){aspect-ratio:3/4}}
+@media (max-width:700px){.c-copy{left:18px;right:18px;bottom:18px}.c-main{aspect-ratio:4/5}.c-main img{object-position:70% 50%}.collage-bar span{display:none}.collage-bar .actions{margin-left:0;width:100%}.collage-bar .btn{flex:1;padding:0 14px}}
