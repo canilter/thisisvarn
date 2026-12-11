@@ -421,11 +421,11 @@ def poster_index():
 def index():
     root = ""
     cards = "\n".join(card(p, root) for p in PRODUCTS)
-    look = [("img/giyim/grup-1.jpg", "giyim/index.html", "COLLECTION 003", "big", "VARN giyen üç kişi bir koltukta"),
-            ("img/floating-room-duvar.jpg", "urun/floating-room.html", "FLOATING ROOM — TABLO", "", "Floating Room tablosu kutudan çıkarken"),
+    look = [("img/floating-room-duvar.jpg", "urun/floating-room.html", "FLOATING ROOM — TABLO", "", "Floating Room tablosu kutudan çıkarken"),
             ("img/giyim/nww-model-3.jpg", "giyim/nine-wine-wine.html", "NINE WINE WINE — GÖMLEK", "", "Nine Wine Wine gömlek giyen model, barda"),
             ("img/lost-frequency-duvar.jpg", "urun/lost-frequency.html", "LOST FREQUENCY — TABLO", "", "Lost Frequency tablosu duvarda"),
             ("img/giyim/sth-model-1.jpg", "giyim/stonehead.html", "STONEHEAD — T-SHIRT", "", "Stonehead tişört giyen model"),
+            ("img/giyim/mre-model-3.jpg", "giyim/money-rules-everything.html", "MONEY RULES EVERYTHING — HOODIE", "", "Money Rules Everything hoodie giyen model"),
             ("img/the-last-summer-duvar.jpg", "urun/the-last-summer.html", "THE LAST SUMMER — TABLO", "", "The Last Summer tablosu merdivende taşınırken")]
     lookbook = "\n".join(
         f'<a class="{c}" href="{href}"><figure style="margin:0;height:100%"><img src="{img}" alt="{e(alt)}" loading="lazy"><figcaption lang="en">{e(cap)}</figcaption></figure></a>'
