@@ -416,7 +416,7 @@ def index():
 
 <section class="statement"><div class="wrap">
 <img class="statement-logo" src="img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186" loading="lazy">
-<p>Her duvar bir şey anlatır. <em>VARN</em>, seninkinin ne anlatacağına karar vermen için var.</p>
+<p>Sanat duvarda kalmaz. <em>VARN</em>, onu giydiğin, yaşadığın ve paylaştığın her yere taşır.</p>
 </div></section>
 
 <section class="section" id="koleksiyon" style="padding-top:0"><div class="wrap">
