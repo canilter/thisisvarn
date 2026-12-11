@@ -116,7 +116,7 @@ HERO = [  # görsel, odak noktası, başlık, alt yazı, bağlantı, buton yazı
     ("img/giyim/mre-model-1.jpg", "50% 48%", "HOODIE", "Money Rules Everything", "giyim/hoodie.html", "HOODIE'LERİ KEŞFET"),
     ("img/giyim/rcv-model-1.jpg", "50% 50%", "SWEATSHIRT", "Recover", "giyim/sweatshirt.html", "SWEATSHIRT'LERİ KEŞFET"),
     ("img/giyim/nww-model-1.jpg", "50% 52%", "GÖMLEK", "Someone please call nine WINE WINE", "giyim/gomlek.html", "GÖMLEKLERİ KEŞFET"),
-    ("img/floating-room-duvar.jpg", "50% 55%", "POSTER", "Collection 002", "#koleksiyon", "POSTERLERİ KEŞFET"),
+    ("img/floating-room-duvar.jpg", "50% 55%", "POSTER", "Collection 002", "poster/index.html", "TABLOLARI KEŞFET"),
 ]
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -459,12 +459,7 @@ def index():
 
 
 
-<section class="section" id="koleksiyon" style="padding-top:0"><div class="wrap">
-<div class="section-head"><div><span class="eyebrow">— COLLECTION 002</span><h2 class="display">Altı baskı <span class="serif">tek hikaye</span></h2></div><p>Her poster 30x40, 40x50 ve 50x70 cm ölçülerde, siyah ahşap çerçevesiyle. Görselin üzerine gel, duvardaki halini gör.</p></div>
-<div class="grid">
-{cards}
-</div>
-</div></section>
+
 
 <section class="section alt" id="giyim"><div class="wrap">
 <div class="section-head"><div><span class="eyebrow">— COLLECTION 003 · YENİ</span><h2 class="display" lang="en">Art you can wear. <span class="serif">duvardan sokağa</span></h2></div><p>VARN'ın ilk giyim koleksiyonu: oversized tişört, hoodie, sweatshirt ve gömlek. Sınırlı adetlerle.</p></div>
@@ -504,7 +499,7 @@ def index():
 
 <section class="cta"><div class="wrap">
 <h2 class="display">Duvarına bir hikaye as.<span class="serif">ilk adım bir mesaj uzaklıkta</span></h2>
-<a class="btn btn-solid" href="#koleksiyon">KOLEKSİYONA GÖZ AT</a>
+<a class="btn btn-solid" href="poster/index.html">KOLEKSİYONA GÖZ AT</a>
 </div></section>
 """ + foot(root)
 
