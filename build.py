@@ -145,7 +145,7 @@ def head(title, desc, root, og_img, body_class=""):
 <link rel="stylesheet" href="{root}style.css?v={ver('style.css')}">
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
-<div class="bar">{OFFER_UP}<b>·</b>SİPARİŞE ÖZEL BASILIR<b>·</b>{DELIVERY_UP}NDE KARGODA</div>
+<div class="bar">TABLOLARDA {OFFER_UP}<b>·</b>SİPARİŞE ÖZEL BASILIR<b>·</b>{DELIVERY_UP}NDE KARGODA</div>
 <header class="header"><div class="wrap">
 <nav class="nav nav-left" aria-label="Kategoriler">
 <a href="{root}giyim/tisort.html">T-SHIRT</a>
@@ -172,16 +172,16 @@ def foot(root):
     return f"""</main>
 <footer class="footer" id="iletisim"><div class="wrap">
 <div><a class="logo logo-full" href="{root}index.html"><img src="{root}img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186"></a><p class="tag" lang="en">Independent brand creating art, design &amp; lifestyle pieces.</p></div>
-<div><h4>COLLECTION 002</h4><ul>
+<div><h4>TABLOLAR · COLLECTION 002</h4><ul>
 {links}
 </ul></div>
-<div><h4>COLLECTION 003</h4><ul>
+<div><h4>GİYİM · COLLECTION 003</h4><ul>
 {wear}
 </ul></div>
 <div><h4>BİLGİ</h4><ul>
 <li><a href="{root}index.html#siparis">Nasıl sipariş verilir</a></li>
-<li><a href="{root}index.html#siparis">Kargo: {DELIVERY}</a></li>
-<li><a href="{root}index.html#teklif">{OFFER}</a></li>
+<li><a href="{root}index.html#siparis">Tablolar: {DELIVERY}nde kargo</a></li>
+<li><a href="{root}index.html#teklif">Tablolarda {OFFER}</a></li>
 </ul></div>
 <div><h4>İLETİŞİM</h4><ul>
 <li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener">Instagram @{IG}</a></li>
@@ -421,11 +421,15 @@ def poster_index():
 def index():
     root = ""
     cards = "\n".join(card(p, root) for p in PRODUCTS)
-    look = [("floating-room", "Floating Room", "big"), ("lost-frequency", "Lost Frequency", ""), ("the-last-summer", "The Last Summer", ""),
-            ("no-vacancy", "No Vacancy", ""), ("fruit-market", "Fruit Market", ""), ("the-other-side", "The Other Side", "")]
+    look = [("img/giyim/grup-1.jpg", "giyim/index.html", "COLLECTION 003", "big", "VARN giyen üç kişi bir koltukta"),
+            ("img/floating-room-duvar.jpg", "urun/floating-room.html", "FLOATING ROOM — TABLO", "", "Floating Room tablosu kutudan çıkarken"),
+            ("img/giyim/nww-model-3.jpg", "giyim/nine-wine-wine.html", "NINE WINE WINE — GÖMLEK", "", "Nine Wine Wine gömlek giyen model, barda"),
+            ("img/lost-frequency-duvar.jpg", "urun/lost-frequency.html", "LOST FREQUENCY — TABLO", "", "Lost Frequency tablosu duvarda"),
+            ("img/giyim/sth-model-1.jpg", "giyim/stonehead.html", "STONEHEAD — T-SHIRT", "", "Stonehead tişört giyen model"),
+            ("img/the-last-summer-duvar.jpg", "urun/the-last-summer.html", "THE LAST SUMMER — TABLO", "", "The Last Summer tablosu merdivende taşınırken")]
     lookbook = "\n".join(
-        f'<a class="{c}" href="urun/{s}.html"><figure style="margin:0;height:100%"><img src="img/{s}-duvar.jpg" alt="{e(n)} posteri bir mekânda" loading="lazy"><figcaption lang="en">{e(n.upper())}</figcaption></figure></a>'
-        for s, n, c in look)
+        f'<a class="{c}" href="{href}"><figure style="margin:0;height:100%"><img src="{img}" alt="{e(alt)}" loading="lazy"><figcaption lang="en">{e(cap)}</figcaption></figure></a>'
+        for img, href, cap, c, alt in look)
     focus = {"the-other-side": "62% 35%", "no-vacancy": "50% 55%", "floating-room": "50% 55%",
              "fruit-market": "50% 45%", "lost-frequency": "50% 35%", "the-last-summer": "50% 55%"}
     hero_slides = '<div class="hero-slides">' + "".join(
@@ -464,12 +468,12 @@ def index():
 
 
 <section class="offer" id="teklif"><div class="wrap">
-<div class="offer-big"><strong>%10</strong><span>ikinci posterinde indirim</span></div>
-<p>İki ya da daha fazla poster alırken ikinci üründe %10 indirim uygulanır. Sipariş verirken mesajında belirtmen yeterli.</p>
+<div class="offer-big"><strong>%10</strong><span>ikinci tablonda indirim</span></div>
+<p>İki ya da daha fazla tablo alırken ikinci üründe %10 indirim uygulanır. Sipariş verirken mesajında belirtmen yeterli.</p>
 </div></section>
 
 <section class="section alt" id="duvarda"><div class="wrap">
-<div class="section-head"><div><span class="eyebrow">— LOOKBOOK</span><h2 class="display">Duvarda <span class="serif">gerçek mekânlarda</span></h2></div><p>Kutudan çıktığı an, merdivende, bisikletin yanında. VARN bir köşeye konmaz, bir mekâna karakter verir.</p></div>
+<div class="section-head"><div><span class="eyebrow">— LOOKBOOK</span><h2 class="display">Lookbook <span class="serif">sokakta ve evde</span></h2></div><p>Bir koltukta, bir barda, kutudan çıktığı an, merdivende. VARN üzerinde de, duvarında da kendi hikâyesini anlatır.</p></div>
 <div class="lookbook">
 {lookbook}
 </div>
@@ -477,24 +481,24 @@ def index():
 
 <section class="section"><div class="wrap">
 <div class="three">
-<div><span class="num">01 — BASKI</span><h3>Müze kalitesinde baskı</h3><p>Pigment mürekkep, mat fine art kağıt. Renkler yıllarca ilk günkü gibi kalır.</p></div>
-<div><span class="num">02 — ÇERÇEVE</span><h3>Siyah ahşap çerçeve</h3><p>Önü korumalı, asmaya hazır gelir. Kutudan çıkar, duvara as.</p></div>
-<div><span class="num">03 — SİPARİŞE ÖZEL</span><h3>Senin için basılır</h3><p>Stok tutmuyoruz. Her parça sipariş geldiğinde basılır, özenle paketlenir ve {DELIVERY}nde kargoya verilir.</p></div>
+<div><span class="num">01 — TABLO</span><h3>Baskı ve çerçeve</h3><p>Pigment mürekkep, mat fine art kağıt ve siyah ahşap çerçeve. Siparişe özel basılır, asmaya hazır gelir, {DELIVERY}nde kargoda.</p></div>
+<div><span class="num">02 — GİYİM</span><h3>Oversized, karakterli</h3><p>Rahat kesimler, büyük arka baskılar ve nakışlar; önde küçük bir işaret. Collection 003 sınırlı adetlerle üretilir.</p></div>
+<div><span class="num">03 — SİPARİŞ</span><h3>Bir mesaj yeter</h3><p>Sepet yok, beklemek yok. Ürün sayfasındaki butona bas, mesajın hazırlansın; ödeme ve kargoyu birlikte netleştirelim.</p></div>
 </div>
 </div></section>
 
 <section class="section alt" id="siparis"><div class="wrap">
 <div class="section-head"><div><span class="eyebrow">— NASIL SİPARİŞ VERİLİR</span><h2 class="display">Üç adım <span class="serif">kapına kadar</span></h2></div></div>
 <div class="steps">
-<div><b>01</b><h3>POSTERİNİ SEÇ</h3><p>Koleksiyondan posterini ve ölçünü belirle. İkinci posterinde %10 indirim var.</p></div>
+<div><b>01</b><h3>ÜRÜNÜNÜ SEÇ</h3><p>Tabloda ölçünü, giyimde renk ve bedenini belirle. İkinci tablonda %10 indirim var.</p></div>
 <div><b>02</b><h3>BİZE YAZ</h3><p>Ürün sayfasındaki butona bas, sipariş mesajın kopyalansın ve Instagram DM açılsın. Ödeme ve adres bilgilerini birlikte netleştiriyoruz.</p></div>
-<div><b>03</b><h3>KAPINDA</h3><p>Posterin özel olarak basılır, çerçevelenir ve {DELIVERY}nde kargoya verilir.</p></div>
+<div><b>03</b><h3>KAPINDA</h3><p>Siparişin özenle paketlenir ve kargoya verilir. Tablolar siparişe özel basılır ve {DELIVERY}nde kargoda.</p></div>
 </div>
 </div></section>
 
 <section class="cta"><div class="wrap">
-<h2 class="display">Duvarına bir hikaye as.<span class="serif">ilk adım bir mesaj uzaklıkta</span></h2>
-<a class="btn btn-solid" href="poster/index.html">KOLEKSİYONA GÖZ AT</a>
+<h2 class="display">Bir hikâye seç.<span class="serif">giy, as, yaşa — ilk adım bir mesaj uzaklıkta</span></h2>
+<div class="actions" style="justify-content:center;margin-top:44px"><a class="btn btn-solid" href="giyim/index.html" style="margin-top:0">GİYİMİ KEŞFET</a><a class="btn" href="poster/index.html" style="margin-top:0">TABLOLARA GÖZ AT</a></div>
 </div></section>
 """ + foot(root)
 
