@@ -110,6 +110,15 @@ APPAREL = [  # cat = kategori slug'ı. slug varsa tam ürün sayfası açılır 
                  ("sth-siyah", "Washed Black Stonehead tişört, ön ve arka")]),
 ]
 
+HERO = [  # görsel, odak noktası, başlık, alt yazı, bağlantı, buton yazısı
+    ("img/giyim/grup-1.jpg", "50% 42%", "COLLECTION 003", "Art you can wear.", "giyim/index.html", "KOLEKSİYONU KEŞFET"),
+    ("img/giyim/ahc-model-1.jpg", "50% 40%", "T-SHIRT", "Always Hungry Club", "giyim/tisort.html", "T-SHIRT'LERİ KEŞFET"),
+    ("img/giyim/mre-model-1.jpg", "50% 48%", "HOODIE", "Money Rules Everything", "giyim/hoodie.html", "HOODIE'LERİ KEŞFET"),
+    ("img/giyim/nww-model-1.jpg", "50% 52%", "GÖMLEK", "Someone please call nine WINE WINE", "giyim/gomlek.html", "GÖMLEKLERİ KEŞFET"),
+    ("img/giyim/rcv-model-1.jpg", "50% 50%", "SWEATSHIRT", "Recover", "giyim/sweatshirt.html", "SWEATSHIRT'LERİ KEŞFET"),
+    ("img/floating-room-duvar.jpg", "50% 55%", "POSTER", "Collection 002", "#koleksiyon", "POSTERLERİ KEŞFET"),
+]
+
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">')
 
@@ -118,7 +127,7 @@ tl = lambda n: f"₺{n:,}".replace(",", ".")
 IG = CONTACT["instagram"]
 
 
-def head(title, desc, root, og_img):
+def head(title, desc, root, og_img, body_class=""):
     return f"""<!doctype html>
 <html lang="tr">
 <head>
@@ -135,7 +144,7 @@ def head(title, desc, root, og_img):
 {FONTS}
 <link rel="stylesheet" href="{root}style.css?v={ver('style.css')}">
 </head>
-<body>
+<body{f' class="{body_class}"' if body_class else ''}>
 <div class="bar">{OFFER_UP}<b>·</b>SİPARİŞE ÖZEL BASILIR<b>·</b>{DELIVERY_UP}NDE KARGODA</div>
 <header class="header"><div class="wrap">
 <nav class="nav nav-left" aria-label="Koleksiyon">
@@ -362,19 +371,20 @@ def index():
     hero_dots = "".join(
         f'<button type="button" class="hero-dot{' active' if k == 0 else ''}" aria-label="{e(p['name'])} görseline geç"><i></i></button>'
         for k, p in enumerate(PRODUCTS))
-    return head("VARN — Art, design & lifestyle pieces", f"VARN: bağımsız bir sanat, tasarım ve yaşam markası. Duvar posterleri (Collection 002) ve art-driven streetwear (Collection 003).", root, "giyim/grup-1.jpg") + f"""
-<section class="collage" aria-label="VARN fotoğraf kolajı">
-<a class="c-main" href="giyim/index.html"><img src="img/giyim/grup-1.jpg" alt="VARN tişört ve hoodie giyen üç kişi bir koltukta" width="1448" height="1086" fetchpriority="high">
-<div class="c-copy">
-<span class="eyebrow">VARN — EST. 2026</span>
-<h1 class="display" lang="en">Independent brand<span class="serif">creating art, design &amp; lifestyle pieces.</span></h1>
-</div></a>
-<a class="c-a" href="giyim/always-hungry-club.html"><img src="img/giyim/ahc-model-1.jpg" alt="Always Hungry Club tişört" loading="eager"><span class="c-cap" lang="en">ALWAYS HUNGRY CLUB</span></a>
-<a class="c-b" href="urun/floating-room.html"><img src="img/floating-room-duvar.jpg" alt="Floating Room posteri bir mekânda" style="object-position:50% 55%"><span class="c-cap" lang="en">FLOATING ROOM — POSTER</span></a>
-<a class="c-c" href="giyim/recover.html"><img src="img/giyim/rcv-model-1.jpg" alt="Recover sweatshirt" style="object-position:50% 40%"><span class="c-cap" lang="en">RECOVER</span></a>
-<a class="c-d" href="giyim/money-rules-everything.html"><img src="img/giyim/mre-model-1.jpg" alt="Money Rules Everything hoodie" style="object-position:50% 35%"><span class="c-cap" lang="en">MONEY RULES EVERYTHING</span></a>
+    hs_slides = "\n".join(
+        f'''<div class="hs-slide{' active' if k == 0 else ''}" aria-roledescription="slide" aria-label="{k + 1} / {len(HERO)}"{'' if k == 0 else ' aria-hidden="true"'}>
+<img src="{img}" alt="" style="object-position:{pos}"{' fetchpriority="high"' if k == 0 else ' loading="lazy"'}>
+<div class="hs-copy"><h2 class="display">{e(t)}</h2><span class="serif" lang="en">{e(sub)}</span><a class="hs-link" href="{href}"{'' if k == 0 else ' tabindex="-1"'}>{e(btn)}</a></div>
+</div>''' for k, (img, pos, t, sub, href, btn) in enumerate(HERO))
+    hs_dots = "".join(
+        f'<button type="button" class="hero-dot{" active" if k == 0 else ""}" aria-label="{e(t.title())} görseline geç"><i></i></button>'
+        for k, (_, _, t, _, _, _) in enumerate(HERO))
+    return head("VARN — Art, design & lifestyle pieces", f"VARN: bağımsız bir sanat, tasarım ve yaşam markası. Duvar posterleri (Collection 002) ve art-driven streetwear (Collection 003).", root, "giyim/grup-1.jpg", "home") + f"""
+<section class="hs" aria-roledescription="carousel" aria-label="Öne çıkanlar">
+<h1 class="sr-only" lang="en">VARN — Independent brand creating art, design &amp; lifestyle pieces.</h1>
+{hs_slides}
+<div class="hs-foot"><span class="hs-count" id="hs-count" aria-live="polite">01 / {len(HERO):02d}</span><div class="hero-dots hs-dots">{hs_dots}</div><span class="hs-est">VARN — EST. 2026</span></div>
 </section>
-<div class="wrap collage-bar"><span>COLLECTION 002 · POSTER</span><span>COLLECTION 003 · GİYİM</span><div class="actions"><a class="btn btn-solid" href="giyim/index.html">GİYİMİ KEŞFET</a><a class="btn" href="#koleksiyon">POSTERLER</a></div></div>
 
 <section class="statement"><div class="wrap">
 <img class="statement-logo" src="img/logo-full.png" alt="VARN — Est. 2026" width="800" height="186" loading="lazy">
