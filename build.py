@@ -450,7 +450,7 @@ def index():
     hs_dots = "".join(
         f'<button type="button" class="hero-dot{" active" if k == 0 else ""}" aria-label="{e(t.title())} görseline geç"><i></i></button>'
         for k, (_, _, t, _, _, _) in enumerate(HERO))
-    return head("VARN® — Giyim & Tablo", "Art-driven streetwear ve duvar tabloları. T-shirt, hoodie, sweatshirt, gömlek ve tablo; limitli ürünler, Instagram DM ile sipariş.", root, "og.jpg", "home") + f"""
+    return head("VARN® — Giyim & Tablo", "Sanatı gündelik hayata taşıyan bağımsız bir marka. Limitli sayıda üretilen giyim parçaları ve özenle hazırlanmış duvar tabloları.", root, "og.jpg", "home") + f"""
 <section class="hs" aria-roledescription="carousel" aria-label="Öne çıkanlar">
 <h1 class="sr-only" lang="en">VARN — Independent brand creating art, design &amp; lifestyle pieces.</h1>
 {hs_slides}
