@@ -148,9 +148,9 @@ def head(title, desc, root, og_img, body_class=""):
 <div class="bar">{OFFER_UP}<b>·</b>SİPARİŞE ÖZEL BASILIR<b>·</b>{DELIVERY_UP}NDE KARGODA</div>
 <header class="header"><div class="wrap">
 <nav class="nav nav-left" aria-label="Kategoriler">
-<a href="{root}giyim/tisort.html">T-SHIRTS</a>
-<a href="{root}giyim/hoodie.html">HOODIES</a>
-<a href="{root}giyim/sweatshirt.html">SWEATSHIRTS</a>
+<a href="{root}giyim/tisort.html">T-SHIRT</a>
+<a href="{root}giyim/hoodie.html">HOODIE</a>
+<a href="{root}giyim/sweatshirt.html">SWEATSHIRT</a>
 <a href="{root}giyim/gomlek.html">GÖMLEK</a>
 <a href="{root}poster/index.html">TABLOLAR</a>
 </nav>
