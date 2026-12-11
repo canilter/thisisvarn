@@ -368,7 +368,7 @@ def rail(root):
 </a>""")
     for p in PRODUCTS:
         cards.append(f"""<a class="r-card" href="{root}urun/{p['slug']}.html">
-<div class="r-img"><img src="{root}img/{p['slug']}-sm.jpg" alt="{e(p['name'])} posteri" loading="lazy"><img class="r-alt" src="{root}img/{p['slug']}-duvar.jpg" alt="" loading="lazy"></div>
+<div class="r-img"><img src="{root}img/{p['slug']}-duvar.jpg" alt="{e(p['name'])} posteri bir mekânda" loading="lazy"><img class="r-alt" src="{root}img/{p['slug']}-sm.jpg" alt="" loading="lazy"></div>
 <div class="r-meta"><span class="r-name"><span lang="en">{e(p['name'].upper())}</span> POSTER</span><span class="r-plus" aria-hidden="true">+</span>
 <span class="r-price">{tl(PRICES[0][1])}'den</span><span class="r-sw"></span></div>
 </a>""")
